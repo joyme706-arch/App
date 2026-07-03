@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Android Studio &amp; Kotlin — The Complete Build Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/nord.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/kotlin.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/xml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/gradle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+<style>
+  :root{
+    --bg:#FBFBFA;
+    --panel:#1E1F22;
+    --panel-soft:#2A2B2E;
+    --ink:#1B1C1E;
+    --ink-soft:#56585F;
+    --rule:#E4E2DC;
+    --kotlin:#7F52FF;
+    --kotlin-soft:#EFE9FF;
+    --android:#2BAF6A;
+    --android-soft:#E3F6EC;
+    --warn:#C5572B;
+    --code-bg:#272A33;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    font-size:16.5px;
+    line-height:1.65;
+  }
+  a{color:var(--kotlin);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  code, pre, .mono{font-family:'JetBrains Mono',monospace;}
+
+  /* ---------- layout shell ---------- */
+  .shell{display:grid;grid-template-columns:300px 1fr;min-height:100vh;}
+  @media (max-width: 900px){ .shell{grid-template-columns:1fr;} }
+
+  /* ---------- sidebar: IDE project tree ---------- */
+  .sidebar{
+    background:var(--panel);
+    color:#D7D8DC;
+    position:sticky;
+    top:0;
+    height:100vh;
+    overflow-y:auto;
+    padding:0 0 40px;
+    border-right:1px solid #000;
+  }
+  @media (max-width:900px){ .sidebar{position:relative;height:auto;max-height:70vh;} }
+  .ide-bar{
+    display:flex;align-items:center;gap:8px;
+    padding:16px 18px;
+    border-bottom:1px solid #34353a;
+    position:sticky;top:0;background:var(--panel);z-index:5;
+  }
+  .ide-dot{width:11px;height:11px;border-radius:50%;}
+  .d1{background:#E5564D;} .d2{background:#E8B23D;} .d3{background:#3CC267;}
+  .ide-title{margin-left:6px;font-size:12.5px;letter-spacing:.04em;color:#9CA0A8;text-transform:uppercase;font-weight:600;}
+
+  .tree{padding:14px 8px 10px;}
+  .tree-part{
+    font-size:11px;letter-spacing:.09em;text-transform:uppercase;
+    color:#7B7F88;font-weight:600;
+    margin:18px 14px 6px;
+  }
+  .tree-part:first-child{margin-top:4px;}
+  .tree a{
+    display:flex;align-items:baseline;gap:9px;
+    color:#C7C9CE;
+    padding:6px 14px 6px 22px;
+    font-size:13.6px;
+    border-left:2px solid transparent;
+    text-decoration:none;
+  }
+  .tree a:hover{background:#26282c;color:#fff;}
+  .tree a.active{
+    color:#fff;background:#26282c;
+    border-left-color:var(--kotlin);
+  }
+  .tree a .num{color:#6E7280;font-size:11.5px;min-width:20px;font-family:'JetBrains Mono',monospace;}
+  .tree a.active .num{color:var(--kotlin);}
+
+  /* ---------- main content ---------- */
+  main{padding:0;min-width:0;}
+  .topbar{
+    display:flex;align-items:center;gap:10px;
+    padding:14px 48px;
+    border-bottom:1px solid var(--rule);
+    background:#fff;
+    position:sticky;top:0;z-index:4;
+  }
+  .tab{
+    background:var(--bg);border:1px solid var(--rule);border-bottom:none;
+    padding:6px 14px;border-radius:6px 6px 0 0;
+    font-size:12.5px;color:var(--ink-soft);
+    font-family:'JetBrains Mono',monospace;
+  }
+  .topbar .path{font-size:12.5px;color:#9a9c9f;font-family:'JetBrains Mono',monospace;}
+
+  .hero{
+    padding:74px 48px 56px;
+    max-width:880px;
+  }
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;color:var(--kotlin);
+    background:var(--kotlin-soft);
+    padding:5px 11px;border-radius:20px;
+    margin-bottom:22px;font-weight:600;
+  }
+  .kicker .gdot{width:7px;height:7px;border-radius:50%;background:var(--android);}
+  h1.hero-title{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(34px,4.4vw,52px);
+    line-height:1.08;
+    margin:0 0 18px;
+    font-weight:700;
+    letter-spacing:-.01em;
+  }
+  h1.hero-title em{font-style:normal;color:var(--kotlin);}
+  .hero p.lede{
+    font-size:18px;color:var(--ink-soft);max-width:620px;margin:0 0 30px;
+  }
+  .hero-meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:8px;}
+  .hero-meta div{font-size:13px;color:var(--ink-soft);}
+  .hero-meta b{display:block;font-family:'Space Grotesk',sans-serif;font-size:21px;color:var(--ink);font-weight:600;}
+
+  .content{padding:10px 48px 120px;max-width:880px;}
+
+  section.chapter{padding:54px 0;border-top:1px solid var(--rule);}
+  section.chapter:first-of-type{border-top:none;}
+
+  .chap-label{
+    display:flex;align-items:center;gap:12px;margin-bottom:14px;
+  }
+  .chap-num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;color:var(--kotlin);background:var(--kotlin-soft);
+    padding:3px 9px;border-radius:5px;font-weight:600;
+  }
+  .chap-part{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;}
+
+  h2{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:28px;font-weight:700;margin:0 0 18px;letter-spacing:-.01em;
+  }
+  h3{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:19px;font-weight:600;margin:34px 0 12px;
+  }
+  p{margin:0 0 16px;color:#33343a;}
+  ul,ol{margin:0 0 18px;padding-left:22px;color:#33343a;}
+  li{margin-bottom:8px;}
+  li::marker{color:var(--kotlin);font-weight:600;}
+
+  .callout{
+    border-left:3px solid var(--android);
+    background:var(--android-soft);
+    padding:14px 18px;border-radius:0 8px 8px 0;
+    margin:20px 0;font-size:15px;
+  }
+  .callout.warn{border-left-color:var(--warn);background:#FBEAE3;}
+  .callout b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;}
+  .callout.warn b{color:var(--warn);}
+  .callout:not(.warn) b{color:#1f7a47;}
+
+  .steps{list-style:none;padding:0;margin:22px 0;counter-reset:step;}
+  .steps li{
+    counter-increment:step;
+    position:relative;
+    padding:0 0 22px 44px;
+    border-left:2px solid var(--rule);
+    margin-left:14px;
+  }
+  .steps li:last-child{border-left-color:transparent;padding-bottom:2px;}
+  .steps li::before{
+    content:counter(step);
+    position:absolute;left:-15px;top:0;
+    width:28px;height:28px;border-radius:50%;
+    background:var(--panel);color:#fff;
+    font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .steps li::marker{content:none;}
+  .steps li b{display:block;font-family:'Space Grotesk',sans-serif;font-size:16px;margin-bottom:4px;font-weight:600;}
+
+  pre{
+    background:var(--code-bg);
+    border-radius:10px;
+    padding:18px 20px;
+    overflow-x:auto;
+    margin:18px 0;
+    font-size:13.6px;
+    line-height:1.6;
+    border:1px solid #1c1e26;
+  }
+  pre code.hljs{background:transparent;padding:0;}
+  .code-label{
+    font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#9CA0A8;
+    margin:18px 0 -8px;letter-spacing:.04em;
+  }
+
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px;}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);}
+  th{font-family:'Space Grotesk',sans-serif;font-size:13px;color:var(--ink-soft);font-weight:600;}
+  kbd{
+    background:#EFEFEF;border:1px solid #D8D8D8;border-radius:5px;
+    padding:1px 7px;font-family:'JetBrains Mono',monospace;font-size:12.5px;
+  }
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0;}
+  @media (max-width:700px){.grid2{grid-template-columns:1fr;}}
+  .card{border:1px solid var(--rule);border-radius:10px;padding:16px 18px;}
+  .card h4{font-family:'Space Grotesk',sans-serif;margin:0 0 8px;font-size:15px;}
+  .card p{margin:0;font-size:13.8px;color:var(--ink-soft);}
+
+  footer{
+    padding:50px 48px 80px;max-width:880px;color:var(--ink-soft);font-size:13.5px;
+  }
+  .end-mark{display:flex;align-items:center;gap:10px;color:var(--ink-soft);font-family:'JetBrains Mono',monospace;font-size:12.5px;margin-bottom:20px;}
+  .end-mark .gdot{width:7px;height:7px;border-radius:50%;background:var(--kotlin);}
+
+  ::selection{background:var(--kotlin-soft);}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ============ SIDEBAR / PROJECT TREE ============ -->
+  <nav class="sidebar" id="sidebar">
+    <div class="ide-bar">
+      <span class="ide-dot d1"></span><span class="ide-dot d2"></span><span class="ide-dot d3"></span>
+      <span class="ide-title">guide.project</span>
+    </div>
+    <div class="tree">
+
+      <div class="tree-part">Part I · Setup</div>
+      <a href="#ch1"><span class="num">01</span>Introduction</a>
+      <a href="#ch2"><span class="num">02</span>System requirements</a>
+      <a href="#ch3"><span class="num">03</span>Installing Android Studio</a>
+      <a href="#ch4"><span class="num">04</span>First-launch setup wizard</a>
+      <a href="#ch5"><span class="num">05</span>Touring the IDE</a>
+
+      <div class="tree-part">Part II · First Project</div>
+      <a href="#ch6"><span class="num">06</span>Creating a project</a>
+      <a href="#ch7"><span class="num">07</span>Project structure</a>
+      <a href="#ch8"><span class="num">08</span>Gradle &amp; build files</a>
+
+      <div class="tree-part">Part III · Kotlin</div>
+      <a href="#ch9"><span class="num">09</span>Kotlin syntax basics</a>
+      <a href="#ch10"><span class="num">10</span>Classes &amp; null safety</a>
+      <a href="#ch11"><span class="num">11</span>Collections &amp; control flow</a>
+      <a href="#ch12"><span class="num">12</span>Coroutines, briefly</a>
+
+      <div class="tree-part">Part IV · Building UI</div>
+      <a href="#ch13"><span class="num">13</span>Compose vs. XML</a>
+      <a href="#ch14"><span class="num">14</span>UI with Jetpack Compose</a>
+      <a href="#ch15"><span class="num">15</span>Previewing your UI live</a>
+      <a href="#ch16"><span class="num">16</span>UI with XML + Views</a>
+
+      <div class="tree-part">Part V · Run &amp; Debug</div>
+      <a href="#ch17"><span class="num">17</span>Setting up the emulator</a>
+      <a href="#ch18"><span class="num">18</span>Running on a real phone</a>
+      <a href="#ch19"><span class="num">19</span>Run, Apply Changes, Live Edit</a>
+      <a href="#ch20"><span class="num">20</span>Logcat</a>
+      <a href="#ch21"><span class="num">21</span>Breakpoints &amp; the debugger</a>
+
+      <div class="tree-part">Part VI · Going Further</div>
+      <a href="#ch22"><span class="num">22</span>Activities &amp; lifecycle</a>
+      <a href="#ch23"><span class="num">23</span>Navigating between screens</a>
+      <a href="#ch24"><span class="num">24</span>Lists: LazyColumn</a>
+      <a href="#ch25"><span class="num">25</span>Adding dependencies</a>
+      <a href="#ch26"><span class="num">26</span>Permissions</a>
+      <a href="#ch27"><span class="num">27</span>Icons &amp; resources</a>
+      <a href="#ch28"><span class="num">28</span>Build variants</a>
+      <a href="#ch29"><span class="num">29</span>Building a signed APK</a>
+
+      <div class="tree-part">Part VII · Reference</div>
+      <a href="#ch30"><span class="num">30</span>Common errors, fixed</a>
+      <a href="#ch31"><span class="num">31</span>Keyboard shortcuts</a>
+      <a href="#ch32"><span class="num">32</span>Where to go next</a>
+    </div>
+  </nav>
+
+  <!-- ============ MAIN ============ -->
+  <main>
+    <div class="topbar">
+      <div class="tab">MainActivity.kt</div>
+      <span class="path">app › src › main › java › MainActivity.kt</span>
+    </div>
+
+    <div class="hero">
+      <span class="kicker"><span class="gdot"></span>STEP-BY-STEP · 32 CHAPTERS</span>
+      <h1 class="hero-title">Android Studio &amp; Kotlin<br><em>from zero to running app</em></h1>
+      <p class="lede">Everything between "I just downloaded Android Studio" and "my app is running on a phone" — install, build, write Kotlin, preview your UI live, run it, debug it, and ship it. Nothing skipped.</p>
+      <div class="hero-meta">
+        <div><b>32</b>chapters</div>
+        <div><b>7</b>parts</div>
+        <div><b>Kotlin</b>language</div>
+        <div><b>Compose</b>UI toolkit</div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ===================== CH 1 ===================== -->
+      <section class="chapter" id="ch1">
+        <div class="chap-label"><span class="chap-num">01</span><span class="chap-part">Part I · Setup</span></div>
+        <h2>Introduction</h2>
+        <p><b>Android Studio</b> is the official IDE (integrated development environment) for building Android apps. It's made by Google, built on top of JetBrains' IntelliJ IDEA, and bundles everything you need in one install: a code editor, the Android SDK (Software Development Kit), an emulator for testing apps without a physical phone, and a build system called Gradle that turns your code into an installable app.</p>
+        <p><b>Kotlin</b> is the programming language you'll write your app's logic in. It replaced Java as Google's recommended language for Android in 2019. It's more concise than Java, has built-in protection against a whole category of crashes (null pointer exceptions), and is what virtually every modern Android tutorial, library, and job listing now assumes you're using.</p>
+        <p>Together, Android Studio + Kotlin + Jetpack Compose (the modern UI toolkit, covered in Part IV) is the current standard stack for native Android development. That's the stack this guide builds end to end.</p>
+        <div class="callout">
+          <b>What "running" your app actually means</b>
+          When you hit the green ▶ Run button, Android Studio compiles your Kotlin code into an APK (Android Package), installs it onto an emulator or phone, and launches it — automatically, every time. You never manually install anything during development.
+        </div>
+      </section>
+
+      <!-- ===================== CH 2 ===================== -->
+      <section class="chapter" id="ch2">
+        <div class="chap-label"><span class="chap-num">02</span><span class="chap-part">Part I · Setup</span></div>
+        <h2>System requirements</h2>
+        <p>Android Studio is heavy — it's running an IDE, an SDK, and often an emulator (which is a full virtual Android phone) at once. Check your machine against this before installing:</p>
+        <table>
+          <tr><th></th><th>Minimum</th><th>Comfortable</th></tr>
+          <tr><td>RAM</td><td>8 GB</td><td>16 GB+</td></tr>
+          <tr><td>Disk space</td><td>8 GB free</td><td>20 GB+ free (SDKs, emulator images, and projects add up)</td></tr>
+          <tr><td>OS</td><td>Windows 10/11, macOS 12+, or a recent 64-bit Linux</td><td>—</td></tr>
+          <tr><td>Screen</td><td>1280×800</td><td>1920×1080 or larger (the IDE has a lot of panels)</td></tr>
+        </table>
+        <p>If your machine is on the lower end, you can still develop comfortably — just lean on a physical device instead of the emulator (Chapter 18), since the emulator is the most resource-hungry part of the whole setup.</p>
+      </section>
+
+      <!-- ===================== CH 3 ===================== -->
+      <section class="chapter" id="ch3">
+        <div class="chap-label"><span class="chap-num">03</span><span class="chap-part">Part I · Setup</span></div>
+        <h2>Installing Android Studio</h2>
+        <ol class="steps">
+          <li><b>Go to the official site</b> Visit <span class="mono">developer.android.com/studio</span> in your browser. Always download from here — not a mirror or a third-party site.</li>
+          <li><b>Download for your OS</b> The page auto-detects Windows, macOS, or Linux and gives you the right installer. Click the download button and accept the terms.</li>
+          <li><b>Run the installer</b>
+            <ul style="margin-top:10px;">
+              <li><b>Windows:</b> run the <span class="mono">.exe</span>, click through the setup wizard (default options are fine), let it install to the default location.</li>
+              <li><b>macOS:</b> open the <span class="mono">.dmg</span>, drag Android Studio into the Applications folder, then launch it from there.</li>
+              <li><b>Linux:</b> unpack the <span class="mono">.tar.gz</span> into a folder like <span class="mono">/opt</span>, then run <span class="mono">studio.sh</span> inside the <span class="mono">bin/</span> directory.</li>
+            </ul>
+          </li>
+          <li><b>Launch it for the first time</b> The first launch is slower than normal — it's about to set up the SDK. That's Chapter 4.</li>
+        </ol>
+        <div class="callout warn">
+          <b>If the installer is blocked or "unidentified"</b>
+          On macOS, Gatekeeper may flag a fresh download. Right-click the app → Open, instead of double-clicking, the first time. On Windows, "Windows Defender SmartScreen" may need you to click "More info" → "Run anyway" for a freshly downloaded installer.
+        </div>
+      </section>
+
+      <!-- ===================== CH 4 ===================== -->
+      <section class="chapter" id="ch4">
+        <div class="chap-label"><span class="chap-num">04</span><span class="chap-part">Part I · Setup</span></div>
+        <h2>First-launch setup wizard</h2>
+        <p>The first time Android Studio opens, it runs a wizard that downloads the Android SDK and configures your environment. You only do this once.</p>
+        <ol class="steps">
+          <li><b>Import settings (optional)</b> If you've used Android Studio before, you can import old settings. First time ever — choose "Do not import."</li>
+          <li><b>Choose install type</b> Pick <span class="mono">Standard</span>. It picks sensible defaults for SDK location and components. ("Custom" is only worth it if you need a non-default SDK path or are short on disk space on your main drive.)</li>
+          <li><b>Select a UI theme</b> Light or Dark — purely cosmetic, change it anytime later in <span class="mono">Settings → Appearance</span>.</li>
+          <li><b>Review and download</b> The wizard lists what it's about to install: the Android SDK, SDK platform tools, an emulator system image, and the Android Emulator itself. Click <span class="mono">Next</span>, then <span class="mono">Finish</span>, and let it download. This step pulls several GB — it can take anywhere from a few minutes to 20+ depending on your connection.</li>
+        </ol>
+        <div class="callout">
+          <b>What just got installed</b>
+          The SDK (APIs for each Android version), <span class="mono">platform-tools</span> (includes <span class="mono">adb</span>, the tool that talks to devices/emulators), an emulator system image (a virtual phone's OS), and build tools Gradle needs. All of this lives outside your projects — every project you create afterward shares it.
+        </div>
+        <p>When it finishes, you land on the <b>Welcome screen</b>, with options to start a new project, open an existing one, or get from version control. That's where Chapter 6 picks up.</p>
+      </section>
+
+      <!-- ===================== CH 5 ===================== -->
+      <section class="chapter" id="ch5">
+        <div class="chap-label"><span class="chap-num">05</span><span class="chap-part">Part I · Setup</span></div>
+        <h2>Touring the IDE</h2>
+        <p>Before writing code, it helps to know what you're looking at. Once a project is open, the window breaks into a few key zones:</p>
+        <div class="grid2">
+          <div class="card"><h4>Project panel (left)</h4><p>The file tree for your app — folders for code, layouts, images, and config. Toggle it with <kbd>Alt</kbd>+<kbd>1</kbd> (<kbd>⌘1</kbd> on Mac).</p></div>
+          <div class="card"><h4>Editor (center)</h4><p>Where you write code. Tabs across the top track open files. Compose files show a live <b>Preview</b> pane alongside the code (Chapter 15).</p></div>
+          <div class="card"><h4>Logcat (bottom)</h4><p>A real-time stream of everything your running app prints or crashes with. Lives at the bottom, opens automatically when you run. Covered in Chapter 20.</p></div>
+          <div class="card"><h4>Run / Debug bar (top)</h4><p>The green ▶ Run button, the bug-icon Debug button, and a dropdown to pick which emulator or device to target.</p></div>
+          <div class="card"><h4>Device Manager (right rail)</h4><p>Create and launch virtual phones (emulators) from here. Chapter 17.</p></div>
+          <div class="card"><h4>Build window (bottom)</h4><p>Shows Gradle's progress and errors whenever your project compiles. The first place to look if a build fails.</p></div>
+        </div>
+        <p>You don't need to memorize this — you'll absorb the layout naturally within your first few sessions. The main habit worth building early: when something goes wrong, check the <b>Build</b> panel first, <b>Logcat</b> second.</p>
+      </section>
+
+      <!-- ===================== CH 6 ===================== -->
+      <section class="chapter" id="ch6">
+        <div class="chap-label"><span class="chap-num">06</span><span class="chap-part">Part II · First Project</span></div>
+        <h2>Creating a project</h2>
+        <ol class="steps">
+          <li><b>New Project</b> From the Welcome screen, click <span class="mono">New Project</span>. (If you already have a project open: <span class="mono">File → New → New Project</span>.)</li>
+          <li><b>Pick a template</b> Choose <span class="mono">Empty Activity</span> under the "Phone and Tablet" tab. This gives you the smallest possible working app — one screen, no clutter — which is the best starting point for learning.</li>
+          <li><b>Configure the project</b>
+            <ul style="margin-top:10px;">
+              <li><b>Name</b> — shown under your app's icon on a phone, e.g. "My First App"</li>
+              <li><b>Package name</b> — a unique reverse-domain identifier, e.g. <span class="mono">com.example.myfirstapp</span>. This can't easily change later, but for learning projects the default is fine.</li>
+              <li><b>Save location</b> — where the project folder lives on disk</li>
+              <li><b>Language</b> — make sure this is set to <span class="mono">Kotlin</span></li>
+              <li><b>Minimum SDK</b> — the oldest Android version your app supports. API 24 (Android 7.0) is a safe, widely compatible default.</li>
+            </ul>
+          </li>
+          <li><b>Finish</b> Click <span class="mono">Finish</span>. Android Studio creates the project and runs an initial Gradle sync — a one-time indexing step. You'll see a progress bar at the bottom; wait for it to finish before doing anything else.</li>
+        </ol>
+        <div class="callout">
+          <b>That first Gradle sync is normal to be slow</b>
+          It's downloading dependencies and indexing your project for autocomplete. On a fresh install this can take a few minutes. Subsequent syncs are much faster.
+        </div>
+      </section>
+
+      <!-- ===================== CH 7 ===================== -->
+      <section class="chapter" id="ch7">
+        <div class="chap-label"><span class="chap-num">07</span><span class="chap-part">Part II · First Project</span></div>
+        <h2>Project structure</h2>
+        <p>The Project panel defaults to an "Android" view that groups things logically rather than showing the literal folder structure. The pieces you'll actually touch:</p>
+        <table>
+          <tr><th>Location</th><th>What it is</th></tr>
+          <tr><td><span class="mono">app/java/.../MainActivity.kt</span></td><td>Your app's Kotlin code. This is where logic and UI code live.</td></tr>
+          <tr><td><span class="mono">app/res/drawable</span></td><td>Images and icons.</td></tr>
+          <tr><td><span class="mono">app/res/values</span></td><td>Strings, colors, and theme definitions (<span class="mono">strings.xml</span>, <span class="mono">colors.xml</span>, <span class="mono">themes.xml</span>).</td></tr>
+          <tr><td><span class="mono">app/res/layout</span></td><td>XML screen layouts — only used if you're building UI the classic way (Chapter 16). Compose-only projects may not have this.</td></tr>
+          <tr><td><span class="mono">app/manifests/AndroidManifest.xml</span></td><td>Describes your app to the Android system: its name, icon, permissions, and which screen launches first.</td></tr>
+          <tr><td><span class="mono">Gradle Scripts/build.gradle.kts (Module :app)</span></td><td>Your app's build configuration — dependencies, SDK versions. The file you'll edit most often besides your actual code.</td></tr>
+        </table>
+        <p>Everything under <span class="mono">Gradle Scripts</span> is build configuration, not app logic — you'll rarely need to touch most of it beyond adding a dependency now and then (Chapter 25).</p>
+      </section>
+
+      <!-- ===================== CH 8 ===================== -->
+      <section class="chapter" id="ch8">
+        <div class="chap-label"><span class="chap-num">08</span><span class="chap-part">Part II · First Project</span></div>
+        <h2>Gradle &amp; build files</h2>
+        <p>Gradle is the build system that turns your Kotlin code and resources into an APK. You'll almost never run Gradle commands by hand — Android Studio triggers it for you whenever you hit Run, or whenever you change a build file and click <span class="mono">Sync Now</span>.</p>
+        <p>There are two build files that matter most:</p>
+        <h3>Project-level build.gradle.kts</h3>
+        <p>Sits at the root. Mostly boilerplate — declares which Gradle plugins are available to all modules. You'll rarely edit this directly.</p>
+        <h3>Module-level build.gradle.kts (app)</h3>
+        <p>This is the one you'll come back to. It defines your app's SDK versions, application ID, and — most commonly — its dependencies (external libraries).</p>
+        <div class="code-label">app/build.gradle.kts</div>
+        <pre><code class="language-gradle">android {
+    namespace = "com.example.myfirstapp"
+    compileSdk = 34
+
+    defaultConfig {
+        applicationId = "com.example.myfirstapp"
+        minSdk = 24
+        targetSdk = 34
+        versionCode = 1
+        versionName = "1.0"
+    }
+}
+
+dependencies {
+    implementation("androidx.core:core-ktx:1.13.1")
+    implementation("androidx.activity:activity-compose:1.9.0")
+    implementation(platform("androidx.compose:compose-bom:2024.06.00"))
+    implementation("androidx.compose.material3:material3")
+}</code></pre>
+        <p>Whenever you edit this file, a yellow banner appears at the top of the editor: <b>"Sync Now."</b> Click it. That's Gradle re-reading your configuration and re-downloading anything new.</p>
+      </section>
+
+      <!-- ===================== CH 9 ===================== -->
+      <section class="chapter" id="ch9">
+        <div class="chap-label"><span class="chap-num">09</span><span class="chap-part">Part III · Kotlin</span></div>
+        <h2>Kotlin syntax basics</h2>
+        <p>If you know any C-family language (Java, JavaScript, Swift), Kotlin will feel familiar within an hour. The core differences: type comes after the name, semicolons are optional, and a lot of boilerplate just disappears.</p>
+        <div class="code-label">Variables</div>
+        <pre><code class="language-kotlin">val name = "Alex"        // val = cannot be reassigned (prefer this by default)
+var score = 0            // var = can be reassigned
+val age: Int = 28         // explicit type (usually inferred automatically)</code></pre>
+        <div class="code-label">Functions</div>
+        <pre><code class="language-kotlin">fun greet(name: String): String {
+    return "Hello, $name!"
+}
+
+// single-expression shorthand
+fun square(x: Int) = x * x</code></pre>
+        <div class="code-label">String templates</div>
+        <pre><code class="language-kotlin">val user = "Alex"
+println("Welcome, $user")            // simple variable
+println("Score: ${score + 10}")      // any expression</code></pre>
+        <p>Notice there's no <span class="mono">public static void main(String[] args)</span> ceremony, no mandatory semicolons, and string concatenation never needs <span class="mono">+</span>. This is a deliberate design choice — Kotlin optimizes for less code doing the same thing.</p>
+      </section>
+
+      <!-- ===================== CH 10 ===================== -->
+      <section class="chapter" id="ch10">
+        <div class="chap-label"><span class="chap-num">10</span><span class="chap-part">Part III · Kotlin</span></div>
+        <h2>Classes &amp; null safety</h2>
+        <div class="code-label">A basic class</div>
+        <pre><code class="language-kotlin">class User(val name: String, var age: Int)
+
+val user = User("Alex", 28)
+println(user.name)   // Alex
+user.age = 29</code></pre>
+        <p>Constructor parameters declared with <span class="mono">val</span>/<span class="mono">var</span> automatically become properties — no separate field declarations or getter/setter boilerplate needed.</p>
+        <h3>Null safety</h3>
+        <p>This is Kotlin's signature feature. A regular type, like <span class="mono">String</span>, can <i>never</i> hold null. If you want a variable that might be absent, you opt in explicitly with a <span class="mono">?</span>:</p>
+        <pre><code class="language-kotlin">var name: String = "Alex"     // can never be null
+var nickname: String? = null  // explicitly nullable — the ? is required
+
+// the compiler forces you to handle the null case before using it:
+val length = nickname?.length          // safe call: returns null if nickname is null
+val safeLength = nickname?.length ?: 0  // elvis operator: fallback value if null</code></pre>
+        <p>This single feature eliminates the most common crash in Java/Android apps — the dreaded <span class="mono">NullPointerException</span> — by catching the mistake at compile time instead of at runtime on a user's phone.</p>
+      </section>
+
+      <!-- ===================== CH 11 ===================== -->
+      <section class="chapter" id="ch11">
+        <div class="chap-label"><span class="chap-num">11</span><span class="chap-part">Part III · Kotlin</span></div>
+        <h2>Collections &amp; control flow</h2>
+        <div class="code-label">Lists, maps, control flow</div>
+        <pre><code class="language-kotlin">val fruits = listOf("apple", "banana", "cherry")   // immutable list
+val scores = mutableListOf(10, 20, 30)              // mutable list
+scores.add(40)
+
+for (fruit in fruits) {
+    println(fruit)
+}
+
+val grade = if (scores.first() > 50) "Pass" else "Fail"
+
+when (grade) {
+    "Pass" -> println("Nice work")
+    "Fail" -> println("Try again")
+    else   -> println("Unknown")
+}
+
+val doubled = scores.map { it * 2 }          // [20, 40, 60, 80]
+val passing = scores.filter { it >= 20 }     // [20, 30, 40]</code></pre>
+        <p><span class="mono">when</span> is Kotlin's switch statement, but more powerful — it can match types, ranges, and arbitrary conditions, not just exact values. <span class="mono">map</span>/<span class="mono">filter</span> and the trailing <span class="mono">{ }</span> lambda syntax show up constantly once you start working with Compose UI lists (Chapter 24).</p>
+      </section>
+
+      <!-- ===================== CH 12 ===================== -->
+      <section class="chapter" id="ch12">
+        <div class="chap-label"><span class="chap-num">12</span><span class="chap-part">Part III · Kotlin</span></div>
+        <h2>Coroutines, briefly</h2>
+        <p>Android apps constantly need to do things that take time — network calls, database reads — without freezing the screen. Kotlin's answer is <b>coroutines</b>: a way to write code that pauses and resumes without blocking the main thread.</p>
+        <pre><code class="language-kotlin">import kotlinx.coroutines.*
+
+fun loadUser() {
+    CoroutineScope(Dispatchers.Main).launch {
+        val user = fetchUserFromNetwork()  // suspends here, UI stays responsive
+        showOnScreen(user)
+    }
+}
+
+suspend fun fetchUserFromNetwork(): String {
+    delay(1000)        // simulates a network call
+    return "Alex"
+}</code></pre>
+        <p>You don't need to master this on day one — it's flagged here so the word <span class="mono">suspend</span> doesn't surprise you later. In Compose specifically, you'll meet coroutines through <span class="mono">LaunchedEffect</span> and <span class="mono">rememberCoroutineScope</span> once you start loading real data.</p>
+      </section>
+
+      <!-- ===================== CH 13 ===================== -->
+      <section class="chapter" id="ch13">
+        <div class="chap-label"><span class="chap-num">13</span><span class="chap-part">Part IV · Building UI</span></div>
+        <h2>Compose vs. XML</h2>
+        <p>There are two ways to build an Android screen's UI, and you should know both exist even though this guide leans on the modern one:</p>
+        <div class="grid2">
+          <div class="card"><h4>Jetpack Compose <span style="color:var(--kotlin);font-weight:600;">— recommended</span></h4><p>UI described directly in Kotlin code, using functions. Live-previews instantly without running the app. What Google now recommends for all new projects, and what the "Empty Activity" template generates by default.</p></div>
+          <div class="card"><h4>XML Views <span style="color:var(--ink-soft);">— legacy, still common</span></h4><p>UI described in separate XML files, wired to Kotlin via <span class="mono">findViewById</span> or View Binding. Still found in older and larger production codebases.</p></div>
+        </div>
+        <p>This guide teaches Compose as the primary path (Chapters 14–15) because that's what you'll be writing in any new project today, and covers XML Views (Chapter 16) only as a "so you recognize it" reference — useful if you ever open an older project or follow a tutorial that predates Compose.</p>
+      </section>
+
+      <!-- ===================== CH 14 ===================== -->
+      <section class="chapter" id="ch14">
+        <div class="chap-label"><span class="chap-num">14</span><span class="chap-part">Part IV · Building UI</span></div>
+        <h2>UI with Jetpack Compose</h2>
+        <p>In Compose, every piece of UI is a Kotlin function annotated with <span class="mono">@Composable</span>. You describe <i>what</i> the screen should look like for a given state, and Compose handles drawing and redrawing it.</p>
+        <div class="code-label">A simple composable</div>
+        <pre><code class="language-kotlin">@Composable
+fun Greeting(name: String) {
+    Text(text = "Hello, $name!", fontSize = 24.sp)
+}</code></pre>
+        <div class="code-label">Adding interactive state</div>
+        <pre><code class="language-kotlin">@Composable
+fun Counter() {
+    var count by remember { mutableStateOf(0) }
+
+    Column(
+        modifier = Modifier.padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(text = "Count: $count", fontSize = 20.sp)
+        Spacer(modifier = Modifier.height(12.dp))
+        Button(onClick = { count++ }) {
+            Text("Increment")
+        }
+    }
+}</code></pre>
+        <p>Three ideas carry almost all of Compose:</p>
+        <ul>
+          <li><b>Composables nest</b> — <span class="mono">Column</span> stacks children vertically, <span class="mono">Row</span> stacks them horizontally. Most layouts are combinations of the two.</li>
+          <li><b>State drives UI</b> — <span class="mono">remember { mutableStateOf(...) }</span> creates a value that, when changed, automatically triggers Compose to redraw whatever reads it. You never manually update a view after a change — you just change the state.</li>
+          <li><b>Modifiers chain</b> — <span class="mono">Modifier.padding(16.dp).background(Color.Gray)</span> reads top to bottom as a list of things applied to a component: size, spacing, appearance, behavior.</li>
+        </ul>
+        <p>To actually see <span class="mono">Counter()</span> on screen, it needs to be called from your Activity's <span class="mono">setContent { }</span> block — which the Empty Activity template already wires up for you:</p>
+        <div class="code-label">MainActivity.kt</div>
+        <pre><code class="language-kotlin">class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            MyFirstAppTheme {
+                Counter()
+            }
+        }
+    }
+}</code></pre>
+      </section>
+
+      <!-- ===================== CH 15 ===================== -->
+      <section class="chapter" id="ch15">
+        <div class="chap-label"><span class="chap-num">15</span><span class="chap-part">Part IV · Building UI</span></div>
+        <h2>Previewing your UI live</h2>
+        <p>This is the feature people mean when they ask how to "preview" Compose code — and it's the fastest feedback loop in Android development, because it doesn't require running the whole app.</p>
+        <ol class="steps">
+          <li><b>Add a Preview function</b> Above any composable, write a second function annotated <span class="mono">@Preview</span> that calls it:
+            <pre style="margin-top:10px;"><code class="language-kotlin">@Preview(showBackground = true)
+@Composable
+fun CounterPreview() {
+    MyFirstAppTheme {
+        Counter()
+    }
+}</code></pre>
+          </li>
+          <li><b>Open the Split or Design view</b> In the top-right corner of the editor, switch from <span class="mono">Code</span> to <span class="mono">Split</span> (code + preview side by side) or <span class="mono">Design</span> (preview only).</li>
+          <li><b>Build the preview</b> Click the small <span class="mono">Build &amp; Refresh</span> icon at the top of the preview pane the first time. After that, edits re-render automatically within a second or two.</li>
+          <li><b>Use Interactive Mode for clicks</b> The default preview is a static image — buttons don't actually respond. Click the "play" icon on the preview toolbar to enter <b>Interactive Mode</b>, which lets you click and type inside the preview itself, with no emulator running.</li>
+        </ol>
+        <div class="callout">
+          <b>Why this matters</b>
+          Previews render in roughly a second and don't need an emulator or phone at all. Reserve the full Run button (Chapter 19) for testing real interactions, navigation between screens, and anything touching the network or sensors — use Preview for everything else.
+        </div>
+        <p>You can stack multiple <span class="mono">@Preview</span> functions with different parameters — light mode, dark mode, different screen sizes — by adding arguments like <span class="mono">uiMode = UI_MODE_NIGHT_YES</span> or a second annotation with <span class="mono">device = "spec:width=411dp,height=891dp"</span>.</p>
+      </section>
+
+      <!-- ===================== CH 16 ===================== -->
+      <section class="chapter" id="ch16">
+        <div class="chap-label"><span class="chap-num">16</span><span class="chap-part">Part IV · Building UI</span></div>
+        <h2>UI with XML + Views (legacy path)</h2>
+        <p>If you ever open a pre-Compose project, the UI lives in XML files under <span class="mono">res/layout</span>, and is connected to Kotlin via <b>View Binding</b>.</p>
+        <div class="code-label">res/layout/activity_main.xml</div>
+        <pre><code class="language-xml">&lt;LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"&gt;
+
+    &lt;TextView
+        android:id="@+id/scoreText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Count: 0" /&gt;
+
+    &lt;Button
+        android:id="@+id/incrementButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Increment" /&gt;
+
+&lt;/LinearLayout&gt;</code></pre>
+        <div class="code-label">MainActivity.kt — wiring it up</div>
+        <pre><code class="language-kotlin">class MainActivity : AppCompatActivity() {
+    private lateinit var binding: ActivityMainBinding
+    private var count = 0
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        binding.incrementButton.setOnClickListener {
+            count++
+            binding.scoreText.text = "Count: $count"
+        }
+    }
+}</code></pre>
+        <p>Notice the difference from Compose: here, you manually update <span class="mono">binding.scoreText.text</span> every time the count changes. In Compose, you just changed state and the text updated itself. That difference is the whole reason the industry moved to Compose — for new projects, prefer Chapter 14's approach.</p>
+      </section>
+
+      <!-- ===================== CH 17 ===================== -->
+      <section class="chapter" id="ch17">
+        <div class="chap-label"><span class="chap-num">17</span><span class="chap-part">Part V · Run &amp; Debug</span></div>
+        <h2>Setting up the emulator</h2>
+        <ol class="steps">
+          <li><b>Open Device Manager</b> Click the <span class="mono">Device Manager</span> icon in the right-hand toolbar, or <span class="mono">Tools → Device Manager</span>.</li>
+          <li><b>Create a virtual device</b> Click <span class="mono">+ Create Device</span>. Pick a phone profile — <b>Pixel 6</b> or similar is a safe, well-tested default.</li>
+          <li><b>Pick a system image</b> Choose an Android version. If it has a download icon, click it to fetch that image first. <b>API 34</b> (Android 14) is a good current target — you don't need the newest beta.</li>
+          <li><b>Finish</b> Name it (or keep the default) and click <span class="mono">Finish</span>. It now appears in your device list.</li>
+          <li><b>Launch it</b> Click the ▶ play icon next to the device. A virtual phone window opens — first boot takes a minute or two, like a real phone's first start.</li>
+        </ol>
+        <div class="callout warn">
+          <b>If the emulator is sluggish</b>
+          Make sure hardware acceleration is enabled (Android Studio usually configures this automatically). If your machine is low on RAM or has an older CPU, the emulator will feel noticeably slower than a real device — Chapter 18 is usually the better path on modest hardware.
+        </div>
+      </section>
+
+      <!-- ===================== CH 18 ===================== -->
+      <section class="chapter" id="ch18">
+        <div class="chap-label"><span class="chap-num">18</span><span class="chap-part">Part V · Run &amp; Debug</span></div>
+        <h2>Running on a real phone</h2>
+        <p>A physical device is faster than the emulator and tests real-world conditions (actual touch input, actual performance, actual sensors).</p>
+        <ol class="steps">
+          <li><b>Enable Developer Options</b> On the phone: <span class="mono">Settings → About phone</span>, then tap <span class="mono">Build number</span> seven times. A toast confirms "You are now a developer."</li>
+          <li><b>Enable USB debugging</b> Go to <span class="mono">Settings → System → Developer options</span> (location varies slightly by manufacturer), and turn on <span class="mono">USB debugging</span>.</li>
+          <li><b>Connect via USB</b> Plug the phone into your computer. On the phone, accept the "Allow USB debugging?" prompt that appears (check "always allow from this computer" to skip it next time).</li>
+          <li><b>Select it as the target</b> In Android Studio's device dropdown (top toolbar, next to the Run button), your phone's name should now appear. Select it.</li>
+        </ol>
+        <p>From here, Run, Logcat, and the debugger (Chapters 19–21) all work exactly the same as with an emulator — the device dropdown is the only thing that changed.</p>
+      </section>
+
+      <!-- ===================== CH 19 ===================== -->
+      <section class="chapter" id="ch19">
+        <div class="chap-label"><span class="chap-num">19</span><span class="chap-part">Part V · Run &amp; Debug</span></div>
+        <h2>Run, Apply Changes, Live Edit</h2>
+        <p>This is the core loop of actually running your code. Three related tools, from heaviest to lightest:</p>
+        <h3>▶ Run (the full thing)</h3>
+        <p>Click the green ▶ in the toolbar (or <kbd>Ctrl</kbd>+<kbd>R</kbd> / <kbd>⌃R</kbd> on Mac). Android Studio builds the whole project, installs the APK on your selected emulator/device, and launches it. Use this for the first run, or any time you've changed something Compose can't hot-swap (like build files, manifest entries, or dependencies).</p>
+        <h3>⚡ Apply Changes</h3>
+        <p>Once your app is already running, the lightning-bolt icon next to Run lets you push code changes without a full restart — much faster for iterating on logic.</p>
+        <h3>Live Edit (Compose)</h3>
+        <p>With Live Edit enabled (<span class="mono">Settings → Editor → Live Edit</span>), changes to <span class="mono">@Composable</span> functions reflect on the running emulator/device within roughly a second of saving — no rebuild, no reinstall. This is the closest thing to the Preview pane's speed, but on a real running app instead of a static preview.</p>
+        <div class="callout">
+          <b>The practical workflow</b>
+          Use <b>Preview</b> (Chapter 15) while shaping a layout with no real data. Use <b>Run</b> once to get the app on screen. Use <b>Live Edit</b> or <b>Apply Changes</b> for the dozens of small tweaks after that. Only go back to a full Run when you've changed dependencies, the manifest, or anything structural.
+        </div>
+      </section>
+
+      <!-- ===================== CH 20 ===================== -->
+      <section class="chapter" id="ch20">
+        <div class="chap-label"><span class="chap-num">20</span><span class="chap-part">Part V · Run &amp; Debug</span></div>
+        <h2>Logcat</h2>
+        <p>Logcat is a live, scrolling log of everything your app (and the system) prints — including crash stack traces. It opens automatically in the bottom panel when you run your app.</p>
+        <div class="code-label">Printing your own logs</div>
+        <pre><code class="language-kotlin">import android.util.Log
+
+Log.d("MainActivity", "Button was tapped")   // debug
+Log.e("MainActivity", "Something went wrong") // error</code></pre>
+        <ul>
+          <li><b>Filter by tag</b> — type the tag (here, <span class="mono">"MainActivity"</span>) into Logcat's search box to isolate just your own messages.</li>
+          <li><b>Filter by level</b> — the dropdown next to the search box lets you show only <span class="mono">Error</span>, hiding routine system noise.</li>
+          <li><b>Reading a crash</b> — when your app crashes, Logcat prints a red stack trace. Read from the top: the first line names the exception (e.g. <span class="mono">NullPointerException</span>), and the lines just below show which file and line number triggered it — usually inside your own code, not deep in the Android framework.</li>
+        </ul>
+      </section>
+
+      <!-- ===================== CH 21 ===================== -->
+      <section class="chapter" id="ch21">
+        <div class="chap-label"><span class="chap-num">21</span><span class="chap-part">Part V · Run &amp; Debug</span></div>
+        <h2>Breakpoints &amp; the debugger</h2>
+        <p>For bugs Logcat alone can't explain, pause execution mid-run and inspect variables directly.</p>
+        <ol class="steps">
+          <li><b>Set a breakpoint</b> Click in the gutter (left margin) next to a line of code. A red dot appears.</li>
+          <li><b>Launch in Debug mode</b> Click the bug icon next to Run, instead of the regular play button.</li>
+          <li><b>Hit the breakpoint</b> When execution reaches that line, the app freezes and Android Studio jumps to the foreground, highlighting the current line.</li>
+          <li><b>Inspect variables</b> The <span class="mono">Variables</span> panel at the bottom shows the live value of every variable in scope at that exact moment.</li>
+          <li><b>Step through</b> Use <span class="mono">Step Over</span> (<kbd>F8</kbd>) to execute the current line and move to the next, or <span class="mono">Step Into</span> (<kbd>F7</kbd>) to follow execution into a function call. <span class="mono">Resume Program</span> (<kbd>F9</kbd>) continues running normally until the next breakpoint.</li>
+        </ol>
+        <p>This is the right tool when you know roughly where a bug is happening but not why — seeing the actual variable values at that point usually answers it immediately.</p>
+      </section>
+
+      <!-- ===================== CH 22 ===================== -->
+      <section class="chapter" id="ch22">
+        <div class="chap-label"><span class="chap-num">22</span><span class="chap-part">Part VI · Going Further</span></div>
+        <h2>Activities &amp; lifecycle</h2>
+        <p>An <b>Activity</b> represents one screen of your app. Even modern Compose apps still run inside a single Activity (typically <span class="mono">MainActivity</span>), with Compose handling navigation between "screens" internally (Chapter 23).</p>
+        <p>Every Activity passes through predictable lifecycle stages, and Android calls specific functions at each one:</p>
+        <pre><code class="language-kotlin">class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // app is starting up — set up your UI here
+    }
+    override fun onStart() { super.onStart() }   // becoming visible
+    override fun onResume() { super.onResume() } // now in the foreground, interactive
+    override fun onPause() { super.onPause() }   // losing focus (e.g. a dialog opened)
+    override fun onStop() { super.onStop() }     // no longer visible
+    override fun onDestroy() { super.onDestroy() } // being shut down
+}</code></pre>
+        <p>In practice, you'll mostly only ever touch <span class="mono">onCreate</span>. The rest matters once you start handling things like pausing a video when the app backgrounds, or saving state before the system kills your Activity to free memory.</p>
+      </section>
+
+      <!-- ===================== CH 23 ===================== -->
+      <section class="chapter" id="ch23">
+        <div class="chap-label"><span class="chap-num">23</span><span class="chap-part">Part VI · Going Further</span></div>
+        <h2>Navigating between screens</h2>
+        <p>In Compose, "screens" are just composables, and the standard library for moving between them is <b>Navigation Compose</b>.</p>
+        <div class="code-label">Add the dependency (Chapter 25 explains this step)</div>
+        <pre><code class="language-gradle">implementation("androidx.navigation:navigation-compose:2.7.7")</code></pre>
+        <div class="code-label">Define routes and navigate</div>
+        <pre><code class="language-kotlin">@Composable
+fun AppNavHost() {
+    val navController = rememberNavController()
+
+    NavHost(navController = navController, startDestination = "home") {
+        composable("home") { HomeScreen(onNavigate = { navController.navigate("details") }) }
+        composable("details") { DetailsScreen(onBack = { navController.popBackStack() }) }
+    }
+}
+
+@Composable
+fun HomeScreen(onNavigate: () -> Unit) {
+    Button(onClick = onNavigate) { Text("Go to details") }
+}</code></pre>
+        <p>Each composable is registered with a string route. <span class="mono">navController.navigate("details")</span> moves forward; <span class="mono">popBackStack()</span> goes back — Compose handles the transition and back-stack bookkeeping for you.</p>
+      </section>
+
+      <!-- ===================== CH 24 ===================== -->
+      <section class="chapter" id="ch24">
+        <div class="chap-label"><span class="chap-num">24</span><span class="chap-part">Part VI · Going Further</span></div>
+        <h2>Lists: LazyColumn</h2>
+        <p>For scrollable lists — the single most common UI pattern in any app — Compose uses <span class="mono">LazyColumn</span>, which only renders items currently on screen (hence "lazy").</p>
+        <pre><code class="language-kotlin">@Composable
+fun ContactList(names: List&lt;String&gt;) {
+    LazyColumn {
+        items(names) { name ->
+            Text(
+                text = name,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp)
+            )
+        }
+    }
+}</code></pre>
+        <p>This replaces what used to require a <span class="mono">RecyclerView</span> plus an <span class="mono">Adapter</span> plus a <span class="mono">ViewHolder</span> in the XML-Views world — roughly 60 lines of boilerplate collapsed into the snippet above.</p>
+      </section>
+
+      <!-- ===================== CH 25 ===================== -->
+      <section class="chapter" id="ch25">
+        <div class="chap-label"><span class="chap-num">25</span><span class="chap-part">Part VI · Going Further</span></div>
+        <h2>Adding dependencies</h2>
+        <p>A dependency is an external library — image loading, networking, navigation, etc. Adding one is always the same three steps:</p>
+        <ol class="steps">
+          <li><b>Find the library's coordinate</b> Usually from the library's own documentation — a string like <span class="mono">"com.squareup.retrofit2:retrofit:2.11.0"</span>.</li>
+          <li><b>Add it to build.gradle.kts</b> Open <span class="mono">Module :app</span>'s build file, and add a line inside the <span class="mono">dependencies { }</span> block:
+            <pre style="margin-top:10px;"><code class="language-gradle">dependencies {
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+}</code></pre>
+          </li>
+          <li><b>Sync</b> Click the <span class="mono">Sync Now</span> banner that appears at the top of the editor. Gradle downloads the library and makes its classes available everywhere in your project.</li>
+        </ol>
+        <div class="callout">
+          <b>Where to find good libraries</b>
+          For anything related to Jetpack (Navigation, Room, Lifecycle, etc.), check <span class="mono">developer.android.com/jetpack/androidx/releases</span> for current version numbers — these update often.
+        </div>
+      </section>
+
+      <!-- ===================== CH 26 ===================== -->
+      <section class="chapter" id="ch26">
+        <div class="chap-label"><span class="chap-num">26</span><span class="chap-part">Part VI · Going Further</span></div>
+        <h2>Permissions</h2>
+        <p>Anything sensitive — camera, location, contacts, notifications — requires declaring a permission in the manifest, and on modern Android, asking the user for it at runtime too.</p>
+        <div class="code-label">AndroidManifest.xml</div>
+        <pre><code class="language-xml">&lt;uses-permission android:name="android.permission.CAMERA" /&gt;</code></pre>
+        <div class="code-label">Requesting it at runtime (Compose)</div>
+        <pre><code class="language-kotlin">val launcher = rememberLauncherForActivityResult(
+    ActivityResultContracts.RequestPermission()
+) { granted ->
+    if (granted) {
+        // proceed — e.g. open the camera
+    } else {
+        // explain why the feature won't work without it
+    }
+}
+
+Button(onClick = { launcher.launch(Manifest.permission.CAMERA) }) {
+    Text("Enable camera")
+}</code></pre>
+        <p>Declaring the permission in the manifest alone is not enough on Android 6.0+ for "dangerous" permissions like camera, location, or contacts — you must also trigger the runtime prompt shown above, ideally right before the feature that needs it, not on app launch.</p>
+      </section>
+
+      <!-- ===================== CH 27 ===================== -->
+      <section class="chapter" id="ch27">
+        <div class="chap-label"><span class="chap-num">27</span><span class="chap-part">Part VI · Going Further</span></div>
+        <h2>Icons &amp; resources</h2>
+        <ul>
+          <li><b>App icon</b> — right-click <span class="mono">res</span> → <span class="mono">New → Image Asset</span>. This generates every density variant (mdpi through xxxhdpi) automatically from one source image.</li>
+          <li><b>Strings</b> — keep user-facing text in <span class="mono">res/values/strings.xml</span> rather than hardcoded in Kotlin. It makes translation and later edits far easier:
+            <pre style="margin-top:10px;"><code class="language-xml">&lt;string name="welcome_message"&gt;Welcome back!&lt;/string&gt;</code></pre>
+            <pre><code class="language-kotlin">Text(text = stringResource(R.string.welcome_message))</code></pre>
+          </li>
+          <li><b>Colors &amp; themes</b> — defined in <span class="mono">res/values/colors.xml</span> and <span class="mono">ui/theme/Theme.kt</span> (for Compose) — centralizing your palette instead of scattering hex codes through the code.</li>
+        </ul>
+      </section>
+
+      <!-- ===================== CH 28 ===================== -->
+      <section class="chapter" id="ch28">
+        <div class="chap-label"><span class="chap-num">28</span><span class="chap-part">Part VI · Going Further</span></div>
+        <h2>Build variants</h2>
+        <p>By default every project has two <b>build types</b>:</p>
+        <table>
+          <tr><th>Type</th><th>Purpose</th></tr>
+          <tr><td><span class="mono">debug</span></td><td>What runs when you click ▶ Run during development. Includes debugging symbols, not optimized, not signed for release.</td></tr>
+          <tr><td><span class="mono">release</span></td><td>What you actually ship. Code-shrunk and optimized (via R8/ProGuard), must be signed with your own key (Chapter 29).</td></tr>
+        </table>
+        <p>Switch between them, or define custom ones (e.g. a "staging" variant pointing at a test server), under <span class="mono">Build → Select Build Variant</span>. Most day-to-day development never leaves <span class="mono">debug</span>.</p>
+      </section>
+
+      <!-- ===================== CH 29 ===================== -->
+      <section class="chapter" id="ch29">
+        <div class="chap-label"><span class="chap-num">29</span><span class="chap-part">Part VI · Going Further</span></div>
+        <h2>Building a signed APK</h2>
+        <p>To install your app outside of Android Studio, or upload it anywhere, you need a built and signed package.</p>
+        <ol class="steps">
+          <li><b>Generate a signing key (first time only)</b> <span class="mono">Build → Generate Signed Bundle / APK</span> → choose <span class="mono">APK</span> → <span class="mono">Create new...</span> under Key store path. Fill in the form and set a password you will not lose — there is no recovery if you do.</li>
+          <li><b>Choose APK or Android App Bundle</b> Pick <span class="mono">Android App Bundle (.aab)</span> if your end goal is the Play Store (it's the required format there); pick <span class="mono">APK</span> for direct installs and sideloading.</li>
+          <li><b>Select release</b> Choose the <span class="mono">release</span> build variant, then <span class="mono">Finish</span>.</li>
+          <li><b>Locate the output</b> Android Studio shows a notification with a <span class="mono">locate</span> link once the build finishes — typically under <span class="mono">app/release/</span>.</li>
+        </ol>
+        <div class="callout warn">
+          <b>Back up your keystore file and password</b>
+          You need the exact same signing key for every future update to the same app. Lose it, and you cannot update an already-published app under the same listing — you'd have to publish as a new app from scratch.
+        </div>
+      </section>
+
+      <!-- ===================== CH 30 ===================== -->
+      <section class="chapter" id="ch30">
+        <div class="chap-label"><span class="chap-num">30</span><span class="chap-part">Part VII · Reference</span></div>
+        <h2>Common errors, fixed</h2>
+        <table>
+          <tr><th>Error</th><th>Usual fix</th></tr>
+          <tr><td>"SDK location not found"</td><td><span class="mono">File → Project Structure → SDK Location</span> — point it at your installed SDK path.</td></tr>
+          <tr><td>Gradle sync fails after editing build.gradle.kts</td><td>Check for a misplaced comma or quote, then click <span class="mono">Sync Now</span> again. Try <span class="mono">File → Invalidate Caches / Restart</span> if it persists.</td></tr>
+          <tr><td>App installs but crashes instantly</td><td>Check Logcat (Chapter 20), filtered to <span class="mono">Error</span> level — the stack trace's top lines point to the exact line.</td></tr>
+          <tr><td>Emulator won't start / black screen</td><td>Cold-boot it: Device Manager → dropdown next to the device → <span class="mono">Cold Boot Now</span>.</td></tr>
+          <tr><td>"INSTALL_FAILED_UPDATE_INCOMPATIBLE"</td><td>Uninstall the existing app from the device/emulator first, then run again — usually caused by a changed package signature.</td></tr>
+          <tr><td>Preview pane shows a render error</td><td>Click the refresh icon in the preview toolbar; if it persists, do a full Run once, then return to Preview.</td></tr>
+          <tr><td>Phone not listed in the device dropdown</td><td>Re-check USB debugging is on, try a different cable/port, and accept the debugging prompt on the phone itself.</td></tr>
+        </table>
+      </section>
+
+      <!-- ===================== CH 31 ===================== -->
+      <section class="chapter" id="ch31">
+        <div class="chap-label"><span class="chap-num">31</span><span class="chap-part">Part VII · Reference</span></div>
+        <h2>Keyboard shortcuts</h2>
+        <table>
+          <tr><th>Action</th><th>Windows/Linux</th><th>macOS</th></tr>
+          <tr><td>Run</td><td><kbd>Shift</kbd>+<kbd>F10</kbd></td><td><kbd>⌃</kbd><kbd>R</kbd></td></tr>
+          <tr><td>Debug</td><td><kbd>Shift</kbd>+<kbd>F9</kbd></td><td><kbd>⌃</kbd><kbd>D</kbd></td></tr>
+          <tr><td>Search everywhere</td><td><kbd>Shift</kbd>×2</td><td><kbd>Shift</kbd>×2</td></tr>
+          <tr><td>Find in file</td><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td><kbd>⌘F</kbd></td></tr>
+          <tr><td>Reformat code</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>L</kbd></td><td><kbd>⌥⌘L</kbd></td></tr>
+          <tr><td>Quick fix / suggestion</td><td><kbd>Alt</kbd>+<kbd>Enter</kbd></td><td><kbd>⌥↵</kbd></td></tr>
+          <tr><td>Step over (debugger)</td><td><kbd>F8</kbd></td><td><kbd>F8</kbd></td></tr>
+          <tr><td>Toggle Project panel</td><td><kbd>Alt</kbd>+<kbd>1</kbd></td><td><kbd>⌘1</kbd></td></tr>
+        </table>
+      </section>
+
+      <!-- ===================== CH 32 ===================== -->
+      <section class="chapter" id="ch32">
+        <div class="chap-label"><span class="chap-num">32</span><span class="chap-part">Part VII · Reference</span></div>
+        <h2>Where to go next</h2>
+        <p>With the loop in place — write Kotlin, preview it, run it, debug it — the fastest way forward is building something small end to end rather than reading more theory first. A short, realistic next project: a to-do list app with a text field, an "add" button, and a <span class="mono">LazyColumn</span> of items — it touches state, lists, and basic interaction in one place.</p>
+        <ul>
+          <li><b>Official Compose docs</b> — <span class="mono">developer.android.com/jetpack/compose</span> — the canonical, always-current reference.</li>
+          <li><b>Kotlin language docs</b> — <span class="mono">kotlinlang.org/docs</span> — for anything Chapters 9–12 didn't cover.</li>
+          <li><b>Android Developers YouTube</b> — short, practical walkthroughs of newer APIs as they ship.</li>
+        </ul>
+        <div class="callout">
+          <b>One habit worth keeping</b>
+          Whenever something breaks, the order that solves it fastest is almost always: read the red text in the <b>Build</b> panel → check <b>Logcat</b> → set a <b>breakpoint</b> if neither explains it. That sequence, more than any one fact in this guide, is what actually gets you unstuck day to day.
+        </div>
+      </section>
+
+    </div>
+
+    <footer>
+      <div class="end-mark"><span class="gdot"></span>END OF GUIDE — 32/32 CHAPTERS</div>
+      <p>Built as a self-contained reference. Every code sample uses current AndroidX / Compose APIs as of early 2026 — library version numbers (Chapters 8 and 25) move quickly, so double-check the latest stable release before pinning a project to one.</p>
+    </footer>
+  </main>
+</div>
+
+<script>
+  hljs.highlightAll();
+
+  // scroll-spy: highlight the active chapter in the sidebar tree
+  const links = Array.from(document.querySelectorAll('.tree a'));
+  const sections = links.map(a => document.querySelector(a.getAttribute('href')));
+
+  function onScroll(){
+    let activeIdx = 0;
+    const scrollPos = window.scrollY + 140;
+    sections.forEach((sec, i) => {
+      if (sec && sec.offsetTop <= scrollPos) activeIdx = i;
+    });
+    links.forEach((a, i) => a.classList.toggle('active', i === activeIdx));
+  }
+  document.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('load', onScroll);
+
+  links.forEach(a => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>

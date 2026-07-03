@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn XML for Android Layouts — Complete Step by Step</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<style>
+  :root{
+    --bg:#0c1614; --panel:#101f1b; --panel-2:#142822; --text:#e7f3ee; --muted:#92b8a9;
+    --accent:#3ddc84; --accent-soft:#3ddc8422; --code-bg:#0f1d19; --border:#1f3a31;
+    --font-display:'Georgia', serif; --font-body:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono:'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font-body);-webkit-font-smoothing:antialiased;}
+  a{color:var(--accent);}
+  .app{max-width:920px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;}
+  header.hero{padding:28px 20px 20px;border-bottom:1px solid var(--border);background:radial-gradient(circle at 90% -10%, var(--accent-soft), transparent 60%), var(--panel);}
+  .kicker{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px;}
+  h1.title{font-family:var(--font-display);font-size:clamp(28px,7vw,40px);margin:0 0 6px;line-height:1.05;}
+  .sub{color:var(--muted);margin:0;font-size:15px;max-width:560px;}
+  .progress-track{height:4px;background:var(--border);border-radius:2px;margin-top:18px;overflow:hidden;}
+  .progress-fill{height:100%;background:var(--accent);width:0%;transition:width .35s ease;}
+  nav.steps{display:flex;gap:8px;overflow-x:auto;padding:14px 20px;border-bottom:1px solid var(--border);background:var(--panel);-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  nav.steps::-webkit-scrollbar{display:none;}
+  .step-pill{flex:0 0 auto;font-family:var(--font-mono);font-size:12.5px;padding:7px 13px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap;transition:all .15s ease;}
+  .step-pill.active{background:var(--accent);color:#0c1614;border-color:var(--accent);font-weight:600;}
+  .step-pill.done:not(.active){color:var(--text);border-color:var(--accent);}
+  main.content{flex:1;padding:28px 20px 40px;}
+  .step-eyebrow{font-family:var(--font-mono);font-size:12px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px;}
+  h2.step-title{font-family:var(--font-display);font-size:clamp(22px,5vw,28px);margin:0 0 16px;}
+  .step-body p{font-size:15.5px;line-height:1.7;color:#d7e9e1;margin:0 0 14px;}
+  .step-body ul,.step-body ol{font-size:15.5px;line-height:1.7;color:#d7e9e1;padding-left:22px;margin:0 0 14px;}
+  .step-body li{margin-bottom:7px;}
+  .step-body strong{color:var(--text);}
+  .step-body code{font-family:var(--font-mono);font-size:.92em;background:var(--panel-2);padding:1px 5px;border-radius:4px;}
+  .codeblock{background:var(--code-bg);border:1px solid var(--border);border-radius:10px;margin:18px 0;overflow:hidden;}
+  .codeblock .label{font-family:var(--font-mono);font-size:11px;color:var(--muted);padding:8px 14px;border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.08em;}
+  .codeblock pre{margin:0;padding:14px 16px;overflow-x:auto;}
+  .codeblock code{font-family:var(--font-mono);font-size:13.5px;line-height:1.55;background:transparent !important;padding:0 !important;}
+  .callout{border-left:3px solid var(--accent);background:var(--panel-2);padding:12px 16px;border-radius:0 8px 8px 0;font-size:14.5px;color:#c8e6d8;margin:18px 0;}
+  .callout strong{color:var(--accent);}
+  .tryit{border:1px dashed var(--border);border-radius:10px;padding:14px 16px;margin:18px 0;font-size:14.5px;color:var(--muted);}
+  .tryit strong{color:var(--text);display:block;margin-bottom:4px;font-family:var(--font-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;}
+  table.reftable{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px;}
+  table.reftable th, table.reftable td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);}
+  table.reftable th{color:var(--accent);font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;}
+  table.reftable code{font-family:var(--font-mono);font-size:12.5px;color:var(--text);background:transparent;}
+  footer.nav{position:sticky;bottom:0;display:flex;justify-content:space-between;gap:10px;padding:14px 20px;background:var(--panel);border-top:1px solid var(--border);}
+  .navbtn{font-family:var(--font-body);font-size:14px;font-weight:600;padding:11px 18px;border-radius:8px;border:1px solid var(--border);background:var(--panel-2);color:var(--text);cursor:pointer;flex:1;max-width:160px;}
+  .navbtn.primary{background:var(--accent);color:#0c1614;border-color:var(--accent);}
+  .navbtn:disabled{opacity:.35;cursor:not-allowed;}
+  .navbtn.center{flex:0 0 auto;max-width:none;font-family:var(--font-mono);font-size:12px;color:var(--muted);background:transparent;border:none;}
+  @media(min-width:700px){ .step-body p, .step-body ul, .step-body ol{font-size:16.5px;} }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <p class="kicker">Android Studio Language Track · Full Course</p>
+    <h1 class="title">Learn XML for Android Layouts</h1>
+    <p class="sub">A complete walk through Android's layout language — from a single tag to constraints, resources, styles, and a finished screen.</p>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </header>
+  <nav class="steps" id="stepNav"></nav>
+  <main class="content" id="content"></main>
+  <footer class="nav">
+    <button class="navbtn" id="prevBtn">← Back</button>
+    <button class="navbtn center" id="stepLabel"></button>
+    <button class="navbtn primary" id="nextBtn">Next →</button>
+  </footer>
+</div>
+
+<script>
+function esc(str){ return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+const steps = [
+
+{
+eyebrow:"Step 1 · Orientation",
+title:"What XML actually does in Android Studio",
+body:`
+<p><strong>XML</strong> (eXtensible Markup Language) is not a programming language — it has no functions, no loops, no logic. It's a way of describing structured, nested data using tags, broadly similar in appearance to HTML. In an Android project, XML files serve several purposes, but the one you'll touch most is describing <strong>layouts</strong>: files under <code>res/layout/</code> that declare which visual elements appear on a screen, how they're sized, and how they're arranged relative to one another.</p>
+<p>Your Kotlin or Java code reads that XML file and displays it. The line <code>setContentView(R.layout.activity_main)</code>, which you'll see in almost every Activity, is exactly that connection — it tells Android "render the layout described in activity_main.xml onto this screen." The XML answers "what does it look like"; your Kotlin or Java code answers "what does it do."</p>
+<p>Beyond layouts, XML also describes other resources in an Android project: app strings (so they can be translated), colors, dimensions, app icons' vector paths, animations, and the app's manifest (a file describing the app itself to the operating system). This course focuses specifically on layout XML, since that's where you'll spend the most time, but the same tag-and-attribute syntax applies everywhere XML is used in Android.</p>
+`,
+callouts:[`<strong>Good to know:</strong> Android Studio's layout editor shows a live visual preview alongside the raw XML text, and lets you drag elements onto the screen, generating the XML for you — most Android developers move fluidly between hand-writing XML and using the visual designer.`]
+},
+
+{
+eyebrow:"Step 2 · Anatomy of a tag",
+title:"Elements, attributes, and nesting",
+body:`
+<p>Every XML element opens with <code>&lt;TagName&gt;</code> and closes with <code>&lt;/TagName&gt;</code>. If an element has no children, it can be written as a single <strong>self-closing</strong> tag with a trailing slash instead: <code>&lt;TagName /&gt;</code> — this is the form you'll see most often for individual widgets like a TextView or Button, which don't contain other elements.</p>
+<p>Elements can be <strong>nested</strong> — placed inside one another — and nesting is precisely how a layout's visual hierarchy is built: a container element holds child elements, which might themselves be containers holding further children.</p>
+<p>Attributes live inside the opening tag as <code>name="value"</code> pairs, separated by whitespace. Order between attributes generally doesn't matter, though it's conventional to keep <code>android:id</code> first for readability.</p>
+`,
+codeBlocks:[{
+label:"XML — a self-closing element with attributes",
+lang:"xml",
+code:`<TextView
+    android:id="@+id/titleText"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="Hello" />`
+},{
+label:"XML — nesting: a container holding a child",
+lang:"xml",
+code:`<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="I am nested inside the LinearLayout" />
+
+</LinearLayout>`
+}],
+callouts:[`<strong>XML is strict about closing tags</strong> — every tag you open must be explicitly closed, either with a matching <code>&lt;/TagName&gt;</code> or a self-closing slash. This is stricter than HTML, which often tolerates missing closing tags; in XML, a missing close tag is a parse error that prevents the file from loading at all.`]
+},
+
+{
+eyebrow:"Step 3 · A minimal layout file",
+title:"The root element, the prolog, and the namespace",
+body:`
+<p>Every layout file follows the same skeleton. At the very top is an optional but conventional <strong>XML prolog</strong> declaring the version and encoding. Below that, exactly one <strong>root element</strong> wraps everything else in the file — XML doesn't allow multiple top-level elements side by side, so if you need more than one widget, your root must be a container.</p>
+<p>The root element must also declare the <code>android</code> <strong>namespace</strong>, using the attribute <code>xmlns:android="http://schemas.android.com/apk/res/android"</code>. This is what tells the XML parser how to interpret every attribute prefixed with <code>android:</code> throughout the file — without it, none of the <code>android:layout_width</code>-style attributes you've seen so far would be recognized.</p>
+`,
+codeBlocks:[{
+label:"XML — full minimal layout",
+lang:"xml",
+code:`<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- child elements go here -->
+
+</LinearLayout>`
+}],
+callouts:[`<strong>Comments</strong> in XML use <code>&lt;!-- like this --&gt;</code>, as shown above — useful for leaving notes for yourself or temporarily disabling a section without deleting it.`]
+},
+
+{
+eyebrow:"Step 4 · Sizing attributes",
+title:"match_parent, wrap_content, and density-independent pixels",
+body:`
+<p>Two attributes appear on practically every single element in a layout: <code>android:layout_width</code> and <code>android:layout_height</code>. Android phones come in an enormous range of physical screen sizes and pixel densities, so rather than specifying a fixed pixel count, you'll almost always use one of three approaches:</p>
+`,
+htmlExtra:`
+<table class="reftable">
+  <tr><th>Value</th><th>Meaning</th></tr>
+  <tr><td><code>match_parent</code></td><td>Fill all available space inside the parent container</td></tr>
+  <tr><td><code>wrap_content</code></td><td>Shrink to fit exactly around the element's own content</td></tr>
+  <tr><td><code>120dp</code></td><td>A fixed size in density-independent pixels — scales consistently across screen densities</td></tr>
+</table>
+`,
+codeBlocks:[{
+label:"XML",
+lang:"xml",
+code:`<TextView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="This stretches edge to edge, but is only as tall as the text needs" />`
+}],
+callouts:[
+  `<strong>dp vs sp:</strong> use <code>dp</code> (density-independent pixels) for general sizes — width, height, margins, padding. Use <code>sp</code> (scale-independent pixels) specifically for text sizes, because <code>sp</code> additionally respects the user's font-size accessibility setting, while <code>dp</code> does not.`,
+  `<strong>Avoid raw pixel values</strong> like <code>120px</code> entirely in layout XML — a fixed pixel count looks a completely different physical size depending on the device's screen density, which <code>dp</code>/<code>sp</code> are specifically designed to normalize.`
+]
+},
+
+{
+eyebrow:"Step 5 · LinearLayout",
+title:"Stacking children in a row or column",
+body:`
+<p><strong>LinearLayout</strong> is the simplest layout container: it arranges its direct children in a single straight line, either vertically (stacked) or horizontally (side by side), controlled by the <code>android:orientation</code> attribute.</p>
+<p>A particularly useful LinearLayout feature is <strong>layout_weight</strong>, which lets children share remaining space proportionally — for example, two buttons each taking up exactly half of the available width, regardless of screen size.</p>
+`,
+codeBlocks:[{
+label:"XML — vertical stack",
+lang:"xml",
+code:`<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="First" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Second" />
+
+</LinearLayout>`
+},{
+label:"XML — equal-width buttons using layout_weight",
+lang:"xml",
+code:`<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal">
+
+    <Button
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="Cancel" />
+
+    <Button
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="Confirm" />
+
+</LinearLayout>`
+}],
+tryit:"Change android:orientation from vertical to horizontal in the first example using the preview pane, and watch the two TextViews go from stacked to side-by-side."
+},
+
+{
+eyebrow:"Step 6 · ConstraintLayout",
+title:"Positioning elements relative to each other",
+body:`
+<p><strong>ConstraintLayout</strong> is the modern default container Android Studio sets up for new layouts. Instead of nesting many LinearLayouts to achieve a complex arrangement, each child declares <strong>constraints</strong> pinning its edges directly to the parent's edges or to other children's edges — which produces flatter, more efficient layouts that adapt better across very different screen sizes.</p>
+`,
+codeBlocks:[{
+label:"XML",
+lang:"xml",
+code:`<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Welcome"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Button
+        android:id="@+id/continueButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Continue"
+        app:layout_constraintTop_toBottomOf="@id/title"
+        app:layout_constraintStart_toStartOf="@id/title"
+        android:layout_marginTop="16dp" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>`
+}],
+callouts:[`<strong>Reading the constraints:</strong> the button's <code>layout_constraintTop_toBottomOf="@id/title"</code> means "my top edge attaches below the title's bottom edge" — note the second namespace, <code>app:</code>, which ConstraintLayout-specific attributes use instead of <code>android:</code>.`]
+},
+
+{
+eyebrow:"Step 7 · Common views",
+title:"TextView, Button, EditText, ImageView, and input widgets",
+body:`
+<p>A <strong>view</strong> is any single visible element — text, an image, a button, an input field. The following cover the large majority of what appears on a typical screen.</p>
+`,
+codeBlocks:[{
+label:"XML — text & basic input",
+lang:"xml",
+code:`<TextView
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="Welcome back"
+    android:textSize="22sp"
+    android:textColor="#212121" />
+
+<EditText
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:hint="Enter your email"
+    android:inputType="textEmailAddress" />
+
+<Button
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="Sign in" />
+
+<ImageView
+    android:layout_width="64dp"
+    android:layout_height="64dp"
+    android:src="@drawable/logo"
+    android:contentDescription="App logo" />`
+},{
+label:"XML — selection widgets",
+lang:"xml",
+code:`<CheckBox
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="Remember me" />
+
+<RadioGroup
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <RadioButton
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Option A" />
+
+    <RadioButton
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Option B" />
+
+</RadioGroup>
+
+<Switch
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="Enable notifications" />`
+}],
+callouts:[`<strong>android:contentDescription</strong> on the ImageView isn't decorative — screen readers used by visually-impaired users rely on it to describe what an image represents. Set it on any meaningful image, and leave it explicitly empty (<code>android:contentDescription="@null"</code>) for purely decorative ones.`]
+},
+
+{
+eyebrow:"Step 8 · Scrolling & lists",
+title:"ScrollView and the idea behind RecyclerView",
+body:`
+<p>A regular layout doesn't scroll on its own — if its content is taller than the screen, it simply gets cut off. Wrapping content in a <strong>ScrollView</strong> makes it scrollable, but a ScrollView is meant for a relatively small, fixed amount of content (like a settings screen), not for long or open-ended lists of data.</p>
+<p>For lists — contacts, search results, a social feed — Android uses <strong>RecyclerView</strong>, which only creates as many actual view objects as fit on screen at once and reuses them as the user scrolls, rather than creating thousands of views up front. Setting up a RecyclerView involves a small amount of Kotlin/Java code beyond just XML, but the XML side is simple: it's just another view you place in your layout, like any widget.</p>
+`,
+codeBlocks:[{
+label:"XML — ScrollView",
+lang:"xml",
+code:`<ScrollView
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- a long column of content that exceeds the screen height -->
+
+    </LinearLayout>
+</ScrollView>`
+},{
+label:"XML — RecyclerView placeholder",
+lang:"xml",
+code:`<androidx.recyclerview.widget.RecyclerView
+    android:id="@+id/itemList"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent" />`
+}],
+callouts:[`<strong>A ScrollView can only have one direct child</strong> — that's why the example wraps everything in a single LinearLayout first, rather than placing multiple elements directly inside the ScrollView.`]
+},
+
+{
+eyebrow:"Step 9 · Connecting XML to code",
+title:"IDs, findViewById, and View Binding",
+body:`
+<p>The <code>android:id="@+id/name"</code> attribute gives a view a unique identifier you can reference from Kotlin or Java. The <code>+</code> means "create this ID if it doesn't already exist" — used the first time an ID appears; later references to the same ID in other attributes (like a constraint) omit the plus sign.</p>
+`,
+codeBlocks:[{
+label:"XML",
+lang:"xml",
+code:`<Button
+    android:id="@+id/signInButton"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="Sign in" />`
+},{
+label:"Kotlin — two ways to reference it",
+lang:"kotlin",
+code:`// Older approach: findViewById, requires specifying the type
+val button = findViewById<Button>(R.id.signInButton)
+button.setOnClickListener { /* ... */ }
+
+// Modern approach: View Binding (enabled in build.gradle),
+// auto-generates a typed reference to every id in the layout
+binding.signInButton.setOnClickListener { /* ... */ }`
+}],
+callouts:[`<strong>Why View Binding is preferred today:</strong> findViewById has no compile-time type checking and returns null silently if the ID doesn't exist in the current layout, which can crash later. View Binding catches both problems at compile time, since it generates a real, typed property for every id automatically.`]
+},
+
+{
+eyebrow:"Step 10 · Resources: strings, colors, dimens",
+title:"Why you shouldn't hardcode text and values",
+body:`
+<p>Rather than writing literal text or color values directly in a layout, Android convention is to define them once in dedicated resource files under <code>res/values/</code>, then reference them by name. This makes translation to other languages straightforward (you provide alternate <code>strings.xml</code> files per language), keeps your visual design consistent (one color, reused everywhere, defined in exactly one place), and avoids repeating the same value across dozens of files.</p>
+`,
+codeBlocks:[{
+label:"XML — res/values/strings.xml",
+lang:"xml",
+code:`<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">My App</string>
+    <string name="sign_in_button">Sign in</string>
+</resources>`
+},{
+label:"XML — res/values/colors.xml",
+lang:"xml",
+code:`<resources>
+    <color name="brand_primary">#3DDC84</color>
+    <color name="text_dark">#212121</color>
+</resources>`
+},{
+label:"XML — referencing them in a layout",
+lang:"xml",
+code:`<Button
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="@string/sign_in_button"
+    android:textColor="@color/text_dark"
+    android:background="@color/brand_primary" />`
+}],
+callouts:[`<strong>The @ prefix</strong> is XML's general resource-reference syntax: <code>@string/name</code>, <code>@color/name</code>, <code>@drawable/name</code>, and <code>@id/name</code> all follow the same pattern — "look up this named resource of this type."`]
+},
+
+{
+eyebrow:"Step 11 · Styles & themes",
+title:"Reusing groups of attributes",
+body:`
+<p>If several elements share the same combination of attributes — text size, color, padding — defining a <strong>style</strong> once and applying it everywhere is far more maintainable than repeating those attributes on every single element. A <strong>theme</strong> is conceptually similar but applies app-wide or screen-wide, controlling things like the default colors and fonts for the whole app.</p>
+`,
+codeBlocks:[{
+label:"XML — res/values/styles.xml",
+lang:"xml",
+code:`<resources>
+    <style name="HeadingText">
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_dark</item>
+    </style>
+</resources>`
+},{
+label:"XML — applying the style",
+lang:"xml",
+code:`<TextView
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="@string/app_name"
+    style="@style/HeadingText" />`
+}],
+callouts:[`<strong>Note the attribute name:</strong> applying a style uses <code>style="@style/Name"</code> — without the <code>android:</code> prefix that almost every other attribute uses, since <code>style</code> itself isn't an Android-namespaced attribute.`]
+},
+
+{
+eyebrow:"Step 12 · merge and include",
+title:"Reusing layout structure across files",
+body:`
+<p>The <code>&lt;include&gt;</code> tag lets you insert one layout file inside another — useful for a header or footer used identically across many screens. The <code>&lt;merge&gt;</code> tag is a special root element for an included file that has no visual presence of its own — it tells Android "don't wrap these children in an extra container, just attach them directly to whatever included me," avoiding an unnecessary layer of nesting.</p>
+`,
+codeBlocks:[{
+label:"XML — res/layout/header.xml, designed to be included",
+lang:"xml",
+code:`<merge xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/app_name"
+        style="@style/HeadingText" />
+
+</merge>`
+},{
+label:"XML — including it in another layout",
+lang:"xml",
+code:`<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include layout="@layout/header" />
+
+    <!-- rest of the screen -->
+
+</LinearLayout>`
+}]
+},
+
+{
+eyebrow:"Step 13 · Putting it all together",
+title:"A complete, working screen",
+body:`
+<p>Here's everything from this course combined into one realistic, valid layout file — a title, an input field, and a button, using resource references and consistent spacing, exactly the kind of file you'd find in <code>res/layout/activity_main.xml</code> in a real project.</p>
+`,
+codeBlocks:[{
+label:"XML — res/layout/activity_main.xml",
+lang:"xml",
+code:`<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/app_name"
+        style="@style/HeadingText" />
+
+    <EditText
+        android:id="@+id/emailInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:hint="Enter your email"
+        android:inputType="textEmailAddress" />
+
+    <Button
+        android:id="@+id/signInButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/sign_in_button" />
+
+</LinearLayout>`
+}],
+callouts:[`<strong>Next step:</strong> paste this into a new project's <code>activity_main.xml</code> (adding the matching strings/colors/styles resources from Steps 10–11), check the preview pane, then connect <code>signInButton</code> from your Kotlin or Java MainActivity using View Binding, as shown in Step 9.`]
+},
+
+];
+
+let current = 0;
+const nav = document.getElementById('stepNav');
+const content = document.getElementById('content');
+const progressFill = document.getElementById('progressFill');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const stepLabel = document.getElementById('stepLabel');
+
+function shortTitle(t){ return t.split(' ').slice(0,3).join(' '); }
+
+function renderNav(){
+  nav.innerHTML = steps.map((s,i)=>
+    `<button class="step-pill ${i===current?'active':''} ${i<current?'done':''}" data-i="${i}">${i+1}. ${shortTitle(s.title)}</button>`
+  ).join('');
+  nav.querySelectorAll('.step-pill').forEach(btn=>{
+    btn.addEventListener('click', ()=>{ current = parseInt(btn.dataset.i); render(); });
+  });
+}
+
+function render(){
+  const s = steps[current];
+  let html = `<p class="step-eyebrow">${s.eyebrow}</p><h2 class="step-title">${s.title}</h2><div class="step-body">${s.body}</div>`;
+  if (s.htmlExtra) { html += s.htmlExtra; }
+  if (s.codeBlocks) {
+    s.codeBlocks.forEach(cb=>{
+      html += `<div class="codeblock"><div class="label">${cb.label}</div><pre><code class="language-${cb.lang}">${esc(cb.code)}</code></pre></div>`;
+    });
+  }
+  if (s.callouts) {
+    s.callouts.forEach(c=>{ html += `<div class="callout">${c}</div>`; });
+  }
+  if (s.tryit) {
+    html += `<div class="tryit"><strong>Try it yourself</strong>${s.tryit}</div>`;
+  }
+  content.innerHTML = html;
+  if (window.hljs) { content.querySelectorAll('pre code').forEach(b=>hljs.highlightElement(b)); }
+  progressFill.style.width = `${((current+1)/steps.length)*100}%`;
+  prevBtn.disabled = current===0;
+  nextBtn.textContent = current===steps.length-1 ? "Done ✓" : "Next →";
+  stepLabel.textContent = `${current+1} / ${steps.length}`;
+  renderNav();
+  content.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+prevBtn.addEventListener('click', ()=>{ if(current>0){ current--; render(); } });
+nextBtn.addEventListener('click', ()=>{ if(current<steps.length-1){ current++; render(); } });
+
+render();
+</script>
+</body>
+</html>

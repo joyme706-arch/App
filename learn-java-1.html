@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn Java — Complete Step by Step</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<style>
+  :root{
+    --bg:#181210; --panel:#221a16; --panel-2:#2a2018; --text:#f3ece4; --muted:#c2a98f;
+    --accent:#f0932b; --accent-soft:#f0932b22; --code-bg:#1c1512; --border:#3a2c22;
+    --font-display:'Georgia', serif; --font-body:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono:'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font-body);-webkit-font-smoothing:antialiased;}
+  a{color:var(--accent);}
+  .app{max-width:920px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;}
+  header.hero{padding:28px 20px 20px;border-bottom:1px solid var(--border);background:radial-gradient(circle at 90% -10%, var(--accent-soft), transparent 60%), var(--panel);}
+  .kicker{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px;}
+  h1.title{font-family:var(--font-display);font-size:clamp(28px,7vw,40px);margin:0 0 6px;line-height:1.05;}
+  .sub{color:var(--muted);margin:0;font-size:15px;max-width:560px;}
+  .progress-track{height:4px;background:var(--border);border-radius:2px;margin-top:18px;overflow:hidden;}
+  .progress-fill{height:100%;background:var(--accent);width:0%;transition:width .35s ease;}
+  nav.steps{display:flex;gap:8px;overflow-x:auto;padding:14px 20px;border-bottom:1px solid var(--border);background:var(--panel);-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  nav.steps::-webkit-scrollbar{display:none;}
+  .step-pill{flex:0 0 auto;font-family:var(--font-mono);font-size:12.5px;padding:7px 13px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap;transition:all .15s ease;}
+  .step-pill.active{background:var(--accent);color:#181210;border-color:var(--accent);font-weight:600;}
+  .step-pill.done:not(.active){color:var(--text);border-color:var(--accent);}
+  main.content{flex:1;padding:28px 20px 40px;}
+  .step-eyebrow{font-family:var(--font-mono);font-size:12px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px;}
+  h2.step-title{font-family:var(--font-display);font-size:clamp(22px,5vw,28px);margin:0 0 16px;}
+  .step-body p{font-size:15.5px;line-height:1.7;color:#e6dccf;margin:0 0 14px;}
+  .step-body ul,.step-body ol{font-size:15.5px;line-height:1.7;color:#e6dccf;padding-left:22px;margin:0 0 14px;}
+  .step-body li{margin-bottom:7px;}
+  .step-body strong{color:var(--text);}
+  .step-body code{font-family:var(--font-mono);font-size:.92em;background:var(--panel-2);padding:1px 5px;border-radius:4px;}
+  .codeblock{background:var(--code-bg);border:1px solid var(--border);border-radius:10px;margin:18px 0;overflow:hidden;}
+  .codeblock .label{font-family:var(--font-mono);font-size:11px;color:var(--muted);padding:8px 14px;border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.08em;}
+  .codeblock pre{margin:0;padding:14px 16px;overflow-x:auto;}
+  .codeblock code{font-family:var(--font-mono);font-size:13.5px;line-height:1.55;background:transparent !important;padding:0 !important;}
+  .callout{border-left:3px solid var(--accent);background:var(--panel-2);padding:12px 16px;border-radius:0 8px 8px 0;font-size:14.5px;color:#e0d2bd;margin:18px 0;}
+  .callout strong{color:var(--accent);}
+  .tryit{border:1px dashed var(--border);border-radius:10px;padding:14px 16px;margin:18px 0;font-size:14.5px;color:var(--muted);}
+  .tryit strong{color:var(--text);display:block;margin-bottom:4px;font-family:var(--font-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;}
+  table.reftable{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px;}
+  table.reftable th, table.reftable td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);}
+  table.reftable th{color:var(--accent);font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;}
+  table.reftable code{font-family:var(--font-mono);font-size:12.5px;color:var(--text);background:transparent;}
+  footer.nav{position:sticky;bottom:0;display:flex;justify-content:space-between;gap:10px;padding:14px 20px;background:var(--panel);border-top:1px solid var(--border);}
+  .navbtn{font-family:var(--font-body);font-size:14px;font-weight:600;padding:11px 18px;border-radius:8px;border:1px solid var(--border);background:var(--panel-2);color:var(--text);cursor:pointer;flex:1;max-width:160px;}
+  .navbtn.primary{background:var(--accent);color:#181210;border-color:var(--accent);}
+  .navbtn:disabled{opacity:.35;cursor:not-allowed;}
+  .navbtn.center{flex:0 0 auto;max-width:none;font-family:var(--font-mono);font-size:12px;color:var(--muted);background:transparent;border:none;}
+  @media(min-width:700px){ .step-body p, .step-body ul, .step-body ol{font-size:16.5px;} }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <p class="kicker">Android Studio Language Track · Full Course</p>
+    <h1 class="title">Learn Java</h1>
+    <p class="sub">A complete walk through Java, Android's original language — from your first program to exceptions, collections, and how it powers a real app.</p>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </header>
+  <nav class="steps" id="stepNav"></nav>
+  <main class="content" id="content"></main>
+  <footer class="nav">
+    <button class="navbtn" id="prevBtn">← Back</button>
+    <button class="navbtn center" id="stepLabel"></button>
+    <button class="navbtn primary" id="nextBtn">Next →</button>
+  </footer>
+</div>
+
+<script>
+function esc(str){ return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+const steps = [
+
+{
+eyebrow:"Step 1 · Orientation",
+title:"What Java is and how it runs on Android",
+body:`
+<p><strong>Java</strong> is a statically-typed, object-oriented language released by Sun Microsystems in 1995, and it was the original language Android was built around when the platform launched in 2008. Even though Kotlin is now Google's preferred choice for new code, a huge amount of existing Android code, libraries, and the Android framework's own documentation are written in Java, which makes it valuable to read and write even if you primarily work in Kotlin.</p>
+<p>Java's defining design idea was "write once, run anywhere": Java source code compiles to an intermediate <strong>bytecode</strong> format, rather than directly to a specific processor's machine code. On Android, that bytecode is further translated and run by the <strong>Android Runtime (ART)</strong>, a relative of the standard desktop Java Virtual Machine (JVM).</p>
+<p>Java is fully object-oriented: essentially everything you write lives inside a <strong>class</strong>. This is one of the more noticeable differences from Kotlin, where standalone functions are allowed outside of any class.</p>
+`,
+callouts:[`<strong>Good to know:</strong> Android Studio supports Java in every project. Choose "Java" instead of "Kotlin" when creating a new project, or simply add a <code>.java</code> file to an existing Kotlin project — the two languages interoperate freely in the same codebase.`]
+},
+
+{
+eyebrow:"Step 2 · First program",
+title:"Setting up and the main method",
+body:`
+<p>Every standalone Java program needs a class containing a method named exactly <strong>main</strong>, with a specific signature — this is where the Java runtime begins executing your code. Unlike Kotlin, you cannot have a free-floating function outside a class.</p>
+`,
+codeBlocks:[{
+label:"Java — Hello.java",
+lang:"java",
+code:`public class Hello {
+    public static void main(String[] args) {
+        System.out.println("Hello, Java!");
+    }
+}`
+}],
+callouts:[`<strong>Reading the signature:</strong> <code>public</code> means accessible from anywhere; <code>static</code> means it belongs to the class itself rather than to an instance of it (so it can run without creating a Hello object first); <code>void</code> means it returns nothing; <code>String[] args</code> is an array of command-line arguments passed to the program.`]
+},
+
+{
+eyebrow:"Step 3 · Variables & types",
+title:"Declaring variables and Java's primitive types",
+body:`
+<p>Unlike Kotlin, Java requires you to write out a variable's type explicitly every time you declare one — there's no type inference for local variables in older Java, though modern Java (10+) does allow <code>var</code> for local variables when the type is obvious from context.</p>
+<p>Java has eight built-in <strong>primitive</strong> types, which are not objects and store their value directly rather than as a reference:</p>
+`,
+codeBlocks:[{
+label:"Java",
+lang:"java",
+code:`int version = 14;          // 32-bit whole number
+long bigNumber = 10000000000L;  // 64-bit whole number, note the L suffix
+double price = 19.99;      // 64-bit decimal (default for decimals)
+float small = 3.14f;       // 32-bit decimal, note the f suffix
+boolean isActive = true;   // true or false
+char letter = 'A';         // single character, single quotes
+byte tiny = 127;           // 8-bit whole number, range -128 to 127
+short shortNum = 30000;    // 16-bit whole number
+
+String name = "Android";   // String is NOT primitive — it's an object
+
+var inferred = 42;         // modern Java: type inferred as int from the value`
+}],
+callouts:[`<strong>Primitive vs object:</strong> primitives (int, double, boolean, etc.) store raw values directly and are faster/lighter. Everything else — String, ArrayList, your own classes — is an object accessed through a reference, and can potentially be <code>null</code>. This distinction doesn't exist in Kotlin, where even an Int is technically an object the compiler optimizes away when possible.`]
+},
+
+{
+eyebrow:"Step 4 · Operators",
+title:"Arithmetic, comparison, and logical operators",
+body:`
+<p>Java's operators closely match what most C-family languages use. One especially important distinction for beginners: <code>==</code> on objects (like two <code>String</code> variables) checks <strong>reference identity</strong>, not content — to compare the actual content of objects, use <code>.equals()</code> instead.</p>
+`,
+codeBlocks:[{
+label:"Java",
+lang:"java",
+code:`int a = 10, b = 3;
+
+System.out.println(a + b);   // 13
+System.out.println(a - b);   // 7
+System.out.println(a * b);   // 30
+System.out.println(a / b);   // 3 — integer division truncates
+System.out.println(a % b);   // 1 — remainder
+
+System.out.println(a > b && b > 0);   // logical AND
+System.out.println(a < b || b == 3);  // logical OR
+
+String s1 = new String("hi");
+String s2 = new String("hi");
+System.out.println(s1 == s2);          // false — different objects in memory
+System.out.println(s1.equals(s2));     // true — same content`
+}],
+callouts:[`<strong>This trips up most newcomers:</strong> always use <code>.equals()</code> to compare the content of objects (Strings, your own classes, etc.) and reserve <code>==</code> for primitives or when you specifically want to check that two references point to the exact same object.`]
+},
+
+{
+eyebrow:"Step 5 · Control flow",
+title:"if/else and switch",
+body:`
+<p>Java's <strong>if/else</strong> works as a pure statement — unlike Kotlin, it cannot be used directly as an expression to produce a value (Java does have a separate, more limited ternary operator for that). <strong>switch</strong> traditionally matched only exact values, but modern Java (14+, available in current Android Studio) also supports a more compact "arrow" form.</p>
+`,
+codeBlocks:[{
+label:"Java",
+lang:"java",
+code:`int score = 82;
+String grade;
+
+if (score >= 90) {
+    grade = "A";
+} else if (score >= 80) {
+    grade = "B";
+} else {
+    grade = "C";
+}
+
+// Ternary operator — a compact if/else for simple expressions
+String result = (score >= 60) ? "Pass" : "Fail";
+
+// Modern switch (arrow form)
+String feedback = switch (grade) {
+    case "A" -> "Excellent";
+    case "B" -> "Good job";
+    default -> "Keep practicing";
+};
+
+// Traditional switch, for comparison
+switch (grade) {
+    case "A":
+        System.out.println("Excellent");
+        break;          // without break, execution "falls through" to the next case
+    case "B":
+        System.out.println("Good job");
+        break;
+    default:
+        System.out.println("Keep practicing");
+}`
+}],
+callouts:[`<strong>Don't forget <code>break</code></strong> in a traditional switch statement. Omitting it causes execution to "fall through" into the next case — sometimes intentional, but a frequent source of bugs for newcomers. The modern arrow form doesn't have this problem at all.`]
+},
+
+{
+eyebrow:"Step 6 · Loops",
+title:"for, while, do-while, and for-each",
+body:`
+<p>Java's classic <strong>for</strong> loop has three parts in its header: initialization, condition, and increment. The <strong>for-each</strong> form is a simpler alternative specifically for iterating over arrays and collections, when you don't need an index counter.</p>
+`,
+codeBlocks:[{
+label:"Java",
+lang:"java",
+code:`for (int i = 1; i <= 5; i++) {
+    System.out.println("Rep " + i);
+}
+
+int attempts = 0;
+while (attempts < 3) {
+    attempts++;
+}
+
+int n = 10;
+do {
+    n--;
+} while (n > 5);     // always runs the body at least once
+
+int[] scores = {4, 8, 15, 16, 23, 42};
+for (int score : scores) {       // for-each
+    System.out.println(score);
+}
+
+for (int i = 1; i <= 10; i++) {
+    if (i == 3) continue;     // skip this iteration
+    if (i == 7) break;        // exit the loop entirely
+    System.out.println(i);
+}`
+}]
+},
+
+{
+eyebrow:"Step 7 · Methods",
+title:"Defining methods, overloading, and recursion",
+body:`
+<p>Java methods always declare a return type, or <strong>void</strong> if they return nothing. Java has no default parameter values like Kotlin — if you want a method to behave differently with different numbers of arguments, you write multiple versions with the same name but different parameter lists, called <strong>overloading</strong>; the compiler picks the right one based on what you pass in.</p>
+`,
+codeBlocks:[{
+label:"Java",
+lang:"java",
+code:`public class Greeter {
+
+    static String greet(String name, boolean formal) {
+        if (formal) {
+            return "Good day, " + name + ".";
+        }
+        return "Hey " + name + "!";
+    }
+
+    // Overload: same name, fewer parameters — calls the version above
+    static String greet(String name) {
+        return greet(name, false);
+    }
+
+    static int factorial(int n) {
+        if (n <= 1) return 1;
+        return n * factorial(n - 1);   // recursion: calling itself
+    }
+
+    public static void main(String[] args) {
+        System.out.println(greet("Sam"));
+        System.out.println(greet("Dr. Lee", true));
+        System.out.println(factorial(5));   // 120
+    }
+}`
+}],
+callouts:[`<strong>Overload resolution</strong> happens at compile time, based on the number and types of arguments you pass — not on the return type, and not on parameter names. Two methods that differ only in return type are not valid overloads and will fail to compile.`]
+},
+
+{
+eyebrow:"Step 8 · Arrays",
+title:"Fixed-size collections of data",
+body:`
+<p>An array holds a fixed number of values of the same type, declared up front and unable to grow or shrink afterward. Arrays are zero-indexed — the first element is at index <code>0</code>.</p>
+`,
+codeBlocks:[{
+label:"Java",
+lang:"java",
+code:`int[] scores = {4, 8, 15, 16, 23, 42};
+System.out.println(scores[0]);         // 4 — first element
+System.out.println(scores.length);     // 6 — note: no parentheses, it's a field
+
+scores[0] = 100;     // arrays are mutable in content, just not in size
+
+String[] names = new String[3];   // declared with a size, all entries start null
+names[0] = "Sam";
+names[1] = "Lee";
+
+int[][] grid = {       // a 2D array
+    {1, 2, 3},
+    {4, 5, 6}
+};
+System.out.println(grid[1][2]);   // 6`
+}],
+callouts:[`<strong>For anything that needs to resize,</strong> reach for <code>ArrayList</code> instead (covered in Step 13) — plain arrays are best when the size is genuinely fixed and known ahead of time.`]
+},
+
+{
+eyebrow:"Step 9 · Classes & objects",
+title:"Constructors, fields, and the this keyword",
+body:`
+<p>A class bundles <strong>fields</strong> (state) and <strong>methods</strong> (behavior) together. A <strong>constructor</strong> — a special method matching the class name exactly, with no return type — runs automatically when you create a new object with <code>new</code>, and is where you typically assign initial values to fields.</p>
+`,
+codeBlocks:[{
+label:"Java",
+lang:"java",
+code:`public class Dog {
+    String name;
+    int age;
+
+    Dog(String name, int age) {
+        this.name = name;    // "this" refers to the current object,
+        this.age = age;      // distinguishing the field from the parameter
+    }
+
+    String bark() {
+        return name + " says woof!";
+    }
+
+    void haveBirthday() {
+        age = age + 1;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Dog rex = new Dog("Rex", 3);
+        System.out.println(rex.bark());
+        rex.haveBirthday();
+        System.out.println(rex.age);   // 4
+    }
+}`
+}],
+callouts:[`<strong>this.name = name;</strong> exists specifically because the constructor parameter is also called <code>name</code> — without <code>this.</code>, <code>name = name</code> would just reassign the parameter to itself and leave the field untouched.`]
+},
+
+{
+eyebrow:"Step 10 · Encapsulation",
+title:"private fields and access modifiers",
+body:`
+<p>A core Java convention is to mark fields <strong>private</strong> (accessible only inside the class itself) and expose controlled access through public <strong>getter</strong> and <strong>setter</strong> methods. This is called <strong>encapsulation</strong> — it lets the class validate or transform values on the way in or out, and change its internal representation later without breaking code that uses it.</p>
+`,
+codeBlocks:[{
+label:"Java",
+lang:"java",
+code:`public class BankAccount {
+    private double balance;     // can't be touched directly from outside
+
+    public BankAccount(double startingBalance) {
+        this.balance = startingBalance;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+
+    public void deposit(double amount) {
+        if (amount > 0) {           // validation the field alone couldn't enforce
+            balance += amount;
+        }
+    }
+}`
+}],
+callouts:[`<strong>Access modifiers, from most to least restrictive:</strong> <code>private</code> (class only) → <em>package-private</em> (no keyword — same package only) → <code>protected</code> (same package, plus subclasses) → <code>public</code> (anywhere). Default to the most restrictive level that still works, and widen it only when you have a reason to.`]
+},
+
+{
+eyebrow:"Step 11 · Inheritance",
+title:"extends, super, and polymorphism",
+body:`
+<p>A class inherits the fields and methods of another using <strong>extends</strong>. This is exactly how Android works under the hood — your screens are written as classes that extend <code>Activity</code> or <code>AppCompatActivity</code>, inheriting an enormous amount of built-in behavior. <strong>Polymorphism</strong> — treating different subclasses through their shared parent type, with each one behaving according to its own override — is what makes that inheritance useful in practice.</p>
+`,
+codeBlocks:[{
+label:"Java",
+lang:"java",
+code:`public class Animal {
+    String name;
+
+    Animal(String name) {
+        this.name = name;
+    }
+
+    String speak() {
+        return name + " makes a sound.";
+    }
+}
+
+public class Dog extends Animal {
+    Dog(String name) {
+        super(name);   // calls Animal's constructor
+    }
+
+    @Override
+    String speak() {
+        return name + " barks.";
+    }
+}
+
+public class Cat extends Animal {
+    Cat(String name) { super(name); }
+
+    @Override
+    String speak() { return name + " meows."; }
+}
+
+// Polymorphism in action:
+Animal[] animals = { new Dog("Rex"), new Cat("Tom") };
+for (Animal a : animals) {
+    System.out.println(a.speak());   // each calls its own override
+}`
+}],
+callouts:[`<strong>@Override</strong> is optional in Java but strongly recommended — it tells the compiler "I intend to override a parent method," and the compiler will give you an error if you misspelled the method name or got the signature wrong, instead of silently creating an unrelated new method.`]
+},
+
+{
+eyebrow:"Step 12 · Abstract classes & interfaces",
+title:"Defining shared contracts",
+body:`
+<p>An <strong>abstract class</strong> can mix fully-implemented methods with <strong>abstract</strong> ones that have no body — subclasses are required to provide an implementation. An <strong>interface</strong> defines a contract of methods a class promises to implement, and unlike abstract classes, a single class can implement <em>any number</em> of interfaces.</p>
+`,
+codeBlocks:[{
+label:"Java",
+lang:"java",
+code:`interface Movable {
+    String move();                              // no body — must be implemented
+    default String describe() { return "I can move"; }   // default method, has a body
+}
+
+abstract class Vehicle {
+    int wheels;
+
+    Vehicle(int wheels) { this.wheels = wheels; }
+
+    abstract String honk();             // subclasses must implement this
+
+    String wheelCount() {               // shared, concrete implementation
+        return wheels + " wheels";
+    }
+}
+
+class Car extends Vehicle implements Movable {
+    Car() { super(4); }
+
+    @Override
+    String honk() { return "Beep!"; }
+
+    @Override
+    public String move() { return "Driving on the road"; }
+}`
+}],
+callouts:[`<strong>Choosing between them:</strong> use an interface to describe a capability that unrelated classes might share (both a Car and a Person could be "Movable"). Use an abstract class when subclasses are genuinely related and you want to share actual field state or implemented behavior between them.`]
+},
+
+{
+eyebrow:"Step 13 · Exception handling",
+title:"try, catch, finally, and throwing your own",
+body:`
+<p>An <strong>exception</strong> is an object representing something that went wrong at runtime — a missing file, invalid input, a network failure. Java requires you to handle certain exceptions explicitly (checked exceptions) using <strong>try/catch</strong>, while others (like a null reference access) can occur anywhere and are optional to catch (unchecked exceptions).</p>
+`,
+codeBlocks:[{
+label:"Java",
+lang:"java",
+code:`public class Divider {
+    static int divide(int a, int b) {
+        if (b == 0) {
+            throw new IllegalArgumentException("Cannot divide by zero");
+        }
+        return a / b;
+    }
+
+    public static void main(String[] args) {
+        try {
+            int result = divide(10, 0);
+            System.out.println(result);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        } finally {
+            System.out.println("This always runs, error or not.");
+        }
+    }
+}`
+}],
+callouts:[`<strong>finally</strong> runs whether or not an exception was thrown — it's the right place for cleanup code like closing a file or a database connection, guaranteeing it happens either way.`]
+},
+
+{
+eyebrow:"Step 14 · Collections & generics",
+title:"ArrayList, HashMap, and type parameters",
+body:`
+<p>For any collection that needs to grow or shrink, Java's <code>java.util</code> package provides <strong>ArrayList</strong> (a resizable list) and <strong>HashMap</strong> (key-value pairs), among others. Both use <strong>generics</strong> — the <code>&lt;Type&gt;</code> syntax — to specify what type of data they hold, which lets the compiler catch type mistakes at compile time instead of at runtime.</p>
+`,
+codeBlocks:[{
+label:"Java",
+lang:"java",
+code:`import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+List<String> names = new ArrayList<>();
+names.add("Sam");
+names.add("Lee");
+names.remove("Sam");
+
+for (String n : names) {
+    System.out.println(n);
+}
+
+boolean hasLee = names.contains("Lee");
+
+Map<String, Integer> ages = new HashMap<>();
+ages.put("Sam", 28);
+ages.put("Lee", 34);
+
+System.out.println(ages.get("Sam"));   // 28
+
+for (Map.Entry<String, Integer> entry : ages.entrySet()) {
+    System.out.println(entry.getKey() + " is " + entry.getValue());
+}`
+}],
+tryit:"Try ages.getOrDefault(\"Unknown\", 0) — generics-aware methods like this let you handle a missing key without a separate null check."
+},
+
+{
+eyebrow:"Step 15 · Where this goes next",
+title:"Java inside an actual Android app",
+body:`
+<p>Everything above is plain Java — it behaves identically on Android, a server, or your laptop. Inside an Android project, you'll extend Android framework classes to build screens, applying the exact inheritance pattern from Step 11 directly to the framework's own base classes.</p>
+`,
+codeBlocks:[{
+label:"Java",
+lang:"java",
+code:`public class MainActivity extends AppCompatActivity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        Button button = findViewById(R.id.signInButton);
+        button.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                System.out.println("Button tapped");
+            }
+        });
+    }
+}`
+}],
+callouts:[`<strong>Next step:</strong> open the XML tutorial in this set — <code>R.layout.activity_main</code> above refers directly to an XML layout file, which is what connects this Java class to what actually appears on screen.`]
+},
+
+];
+
+let current = 0;
+const nav = document.getElementById('stepNav');
+const content = document.getElementById('content');
+const progressFill = document.getElementById('progressFill');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const stepLabel = document.getElementById('stepLabel');
+
+function shortTitle(t){ return t.split(' ').slice(0,3).join(' '); }
+
+function renderNav(){
+  nav.innerHTML = steps.map((s,i)=>
+    `<button class="step-pill ${i===current?'active':''} ${i<current?'done':''}" data-i="${i}">${i+1}. ${shortTitle(s.title)}</button>`
+  ).join('');
+  nav.querySelectorAll('.step-pill').forEach(btn=>{
+    btn.addEventListener('click', ()=>{ current = parseInt(btn.dataset.i); render(); });
+  });
+}
+
+function render(){
+  const s = steps[current];
+  let html = `<p class="step-eyebrow">${s.eyebrow}</p><h2 class="step-title">${s.title}</h2><div class="step-body">${s.body}</div>`;
+  if (s.codeBlocks) {
+    s.codeBlocks.forEach(cb=>{
+      html += `<div class="codeblock"><div class="label">${cb.label}</div><pre><code class="language-${cb.lang}">${esc(cb.code)}</code></pre></div>`;
+    });
+  }
+  if (s.callouts) {
+    s.callouts.forEach(c=>{ html += `<div class="callout">${c}</div>`; });
+  }
+  if (s.tryit) {
+    html += `<div class="tryit"><strong>Try it yourself</strong>${s.tryit}</div>`;
+  }
+  content.innerHTML = html;
+  if (window.hljs) { content.querySelectorAll('pre code').forEach(b=>hljs.highlightElement(b)); }
+  progressFill.style.width = `${((current+1)/steps.length)*100}%`;
+  prevBtn.disabled = current===0;
+  nextBtn.textContent = current===steps.length-1 ? "Done ✓" : "Next →";
+  stepLabel.textContent = `${current+1} / ${steps.length}`;
+  renderNav();
+  content.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+prevBtn.addEventListener('click', ()=>{ if(current>0){ current--; render(); } });
+nextBtn.addEventListener('click', ()=>{ if(current<steps.length-1){ current++; render(); } });
+
+render();
+</script>
+</body>
+</html>

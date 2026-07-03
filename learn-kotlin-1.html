@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn Kotlin — Complete Step by Step</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<style>
+  :root{
+    --bg:#100e17; --panel:#181425; --panel-2:#1f1a30; --text:#ece7f5; --muted:#a39bc2;
+    --accent:#a374ff; --accent-soft:#a374ff22; --code-bg:#15111f; --border:#2c2440;
+    --font-display:'Georgia', serif; --font-body:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono:'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font-body);-webkit-font-smoothing:antialiased;}
+  a{color:var(--accent);}
+  .app{max-width:920px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;}
+  header.hero{padding:28px 20px 20px;border-bottom:1px solid var(--border);background:radial-gradient(circle at 90% -10%, var(--accent-soft), transparent 60%), var(--panel);}
+  .kicker{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px;}
+  h1.title{font-family:var(--font-display);font-size:clamp(28px,7vw,40px);margin:0 0 6px;line-height:1.05;}
+  .sub{color:var(--muted);margin:0;font-size:15px;max-width:560px;}
+  .progress-track{height:4px;background:var(--border);border-radius:2px;margin-top:18px;overflow:hidden;}
+  .progress-fill{height:100%;background:var(--accent);width:0%;transition:width .35s ease;}
+  nav.steps{display:flex;gap:8px;overflow-x:auto;padding:14px 20px;border-bottom:1px solid var(--border);background:var(--panel);-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  nav.steps::-webkit-scrollbar{display:none;}
+  .step-pill{flex:0 0 auto;font-family:var(--font-mono);font-size:12.5px;padding:7px 13px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap;transition:all .15s ease;}
+  .step-pill.active{background:var(--accent);color:#100e17;border-color:var(--accent);font-weight:600;}
+  .step-pill.done:not(.active){color:var(--text);border-color:var(--accent);}
+  main.content{flex:1;padding:28px 20px 40px;}
+  .step-eyebrow{font-family:var(--font-mono);font-size:12px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px;}
+  h2.step-title{font-family:var(--font-display);font-size:clamp(22px,5vw,28px);margin:0 0 16px;}
+  .step-body p{font-size:15.5px;line-height:1.7;color:#d7d2e6;margin:0 0 14px;}
+  .step-body ul,.step-body ol{font-size:15.5px;line-height:1.7;color:#d7d2e6;padding-left:22px;margin:0 0 14px;}
+  .step-body li{margin-bottom:7px;}
+  .step-body strong{color:var(--text);}
+  .step-body code{font-family:var(--font-mono);font-size:.92em;background:var(--panel-2);padding:1px 5px;border-radius:4px;}
+  .codeblock{background:var(--code-bg);border:1px solid var(--border);border-radius:10px;margin:18px 0;overflow:hidden;}
+  .codeblock .label{font-family:var(--font-mono);font-size:11px;color:var(--muted);padding:8px 14px;border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.08em;}
+  .codeblock pre{margin:0;padding:14px 16px;overflow-x:auto;}
+  .codeblock code{font-family:var(--font-mono);font-size:13.5px;line-height:1.55;background:transparent !important;padding:0 !important;}
+  .callout{border-left:3px solid var(--accent);background:var(--panel-2);padding:12px 16px;border-radius:0 8px 8px 0;font-size:14.5px;color:#cfc8e6;margin:18px 0;}
+  .callout strong{color:var(--accent);}
+  .tryit{border:1px dashed var(--border);border-radius:10px;padding:14px 16px;margin:18px 0;font-size:14.5px;color:var(--muted);}
+  .tryit strong{color:var(--text);display:block;margin-bottom:4px;font-family:var(--font-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;}
+  table.reftable{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px;}
+  table.reftable th, table.reftable td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);}
+  table.reftable th{color:var(--accent);font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;}
+  table.reftable code{font-family:var(--font-mono);font-size:12.5px;color:var(--text);background:transparent;}
+  footer.nav{position:sticky;bottom:0;display:flex;justify-content:space-between;gap:10px;padding:14px 20px;background:var(--panel);border-top:1px solid var(--border);}
+  .navbtn{font-family:var(--font-body);font-size:14px;font-weight:600;padding:11px 18px;border-radius:8px;border:1px solid var(--border);background:var(--panel-2);color:var(--text);cursor:pointer;flex:1;max-width:160px;}
+  .navbtn.primary{background:var(--accent);color:#100e17;border-color:var(--accent);}
+  .navbtn:disabled{opacity:.35;cursor:not-allowed;}
+  .navbtn.center{flex:0 0 auto;max-width:none;font-family:var(--font-mono);font-size:12px;color:var(--muted);background:transparent;border:none;}
+  @media(min-width:700px){ .step-body p, .step-body ul, .step-body ol{font-size:16.5px;} }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <p class="kicker">Android Studio Language Track · Full Course</p>
+    <h1 class="title">Learn Kotlin</h1>
+    <p class="sub">A complete walk through Kotlin, the official language for Android development — from your first line of code to coroutines and how it all wires into a real app.</p>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </header>
+  <nav class="steps" id="stepNav"></nav>
+  <main class="content" id="content"></main>
+  <footer class="nav">
+    <button class="navbtn" id="prevBtn">← Back</button>
+    <button class="navbtn center" id="stepLabel"></button>
+    <button class="navbtn primary" id="nextBtn">Next →</button>
+  </footer>
+</div>
+
+<script>
+function esc(str){ return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+const steps = [
+
+{
+eyebrow:"Step 1 · Orientation",
+title:"What Kotlin is, and why Android runs on it",
+body:`
+<p><strong>Kotlin</strong> is a statically-typed, general-purpose programming language created by JetBrains (the company behind Android Studio itself) and first released in 2011. "Statically-typed" means every variable's type is known at compile time, so the compiler can catch type-related mistakes before your app ever runs, rather than crashing later on a user's phone.</p>
+<p>Kotlin compiles to the same bytecode target as Java — either JVM bytecode for desktop/server use, or through Android's toolchain into <code>.dex</code> bytecode that runs on the Android Runtime (ART). Because of this shared target, Kotlin and Java code can call each other freely inside the same project. That matters a lot in practice: Android's underlying framework (Activity, View, Context, and thousands of other classes) is still written in Java, and Kotlin code calls directly into it without any translation layer.</p>
+<p>In 2017 Google announced first-class support for Kotlin on Android, and in 2019 declared it the <strong>preferred</strong> language for new Android development. The reasons are concrete, not just stylistic: Kotlin eliminates an entire category of crash (null pointer exceptions, covered in depth later in this course), requires noticeably less boilerplate for common patterns, and includes language features — coroutines, extension functions, data classes — that map unusually well onto the kinds of problems mobile apps need to solve.</p>
+<ul>
+  <li><strong>Interoperable</strong> — calls Java code and vice versa with no friction</li>
+  <li><strong>Null-safe by design</strong> — the type system itself prevents most null crashes</li>
+  <li><strong>Concise</strong> — common patterns (data holders, singletons, simple functions) need far less code than Java</li>
+  <li><strong>Modern</strong> — built-in support for asynchronous code (coroutines), functional-style collection operations, and more</li>
+</ul>
+`,
+callouts:[`<strong>Good to know:</strong> You don't install anything separately to use Kotlin. Android Studio bundles the Kotlin compiler and plugin, and selecting "Kotlin" when creating a new project is all that's required.`]
+},
+
+{
+eyebrow:"Step 2 · Environment & first run",
+title:"Setting up and running your first Kotlin program",
+body:`
+<p>You can write and run plain Kotlin two ways: inside Android Studio (as part of an Android project) or completely standalone, outside of any Android context, which is how most of this course's examples will run conceptually — they're plain Kotlin that behaves identically whether it's on a phone or your laptop.</p>
+<p>To create a fresh Android project that uses Kotlin: open Android Studio, choose <strong>New Project</strong>, pick a template such as "Empty Activity," and make sure the language dropdown is set to <strong>Kotlin</strong> (it's the default). To experiment with plain Kotlin syntax without any Android scaffolding at all, you can also use the online Kotlin Playground at <code>play.kotlinlang.org</code>, or create a "Kotlin" project type directly in IntelliJ IDEA / Android Studio.</p>
+<p>Every standalone Kotlin program needs a <strong>main</strong> function — this is where the program starts executing. Unlike Java, Kotlin doesn't require this function to live inside a class.</p>
+`,
+codeBlocks:[{
+label:"Kotlin — hello.kt",
+lang:"kotlin",
+code:`fun main() {
+    println("Hello, Kotlin!")
+}`
+}],
+callouts:[`<strong>Output:</strong> running this prints <code>Hello, Kotlin!</code> to the console. <code>println</code> is Kotlin's standard output function — it's a top-level function, not attached to any object, which is itself a small example of Kotlin's less ceremonial style compared to Java's <code>System.out.println</code>.`]
+},
+
+{
+eyebrow:"Step 3 · Variables & types",
+title:"val vs var, and Kotlin's basic types",
+body:`
+<p>Kotlin has two keywords for declaring a variable. <strong>val</strong> declares a read-only reference — once assigned, it cannot be reassigned (similar to <code>final</code> in Java). <strong>var</strong> declares a mutable reference that can be reassigned later. As a default habit, prefer <code>val</code> unless you specifically know the value needs to change — it makes code easier to reason about and is considered idiomatic Kotlin.</p>
+<p>Kotlin almost always infers the type from the value you assign, so you rarely write the type out explicitly. You can still write it if you want to be explicit, using a colon after the variable name.</p>
+`,
+codeBlocks:[{
+label:"Kotlin",
+lang:"kotlin",
+code:`val name = "Android"          // inferred as String
+val version: Int = 14         // explicit type, also valid
+var attempts = 0              // inferred as Int, mutable
+
+attempts = attempts + 1       // fine — attempts is var
+// version = 15                 would NOT compile — version is val`
+}],
+callouts:[`<strong>The basic types:</strong> <code>Int</code> (32-bit whole number), <code>Long</code> (64-bit whole number, suffix with <code>L</code> e.g. <code>10000000000L</code>), <code>Double</code> (64-bit decimal, the default for decimals), <code>Float</code> (32-bit decimal, suffix <code>f</code>), <code>Boolean</code> (<code>true</code>/<code>false</code>), <code>Char</code> (single character, single quotes: <code>'A'</code>), and <code>String</code> (text, double quotes). Every one of these is itself an object in Kotlin — there's no separate "primitive vs object" distinction visible to you the way there is in Java.`]
+},
+
+{
+eyebrow:"Step 4 · Strings",
+title:"String templates and common string operations",
+body:`
+<p>Kotlin strings support <strong>templates</strong> — embedding variables or expressions directly inside a string using a dollar sign, without needing to concatenate with <code>+</code>. A bare variable name works with just <code>$</code>; a full expression needs curly braces.</p>
+`,
+codeBlocks:[{
+label:"Kotlin",
+lang:"kotlin",
+code:`val name = "Sam"
+val age = 28
+
+println("Hi, my name is $name")                 // simple variable
+println("Next year I'll be \${age + 1}")          // expression needs braces
+
+val multiline = """
+    This text spans
+    multiple lines, and
+    preserves the formatting.
+""".trimIndent()
+
+val upper = name.uppercase()
+val length = name.length
+val contains = name.contains("am")`
+}],
+callouts:[`<strong>Triple-quoted strings</strong> (<code>"""..."""</code>) are "raw" strings — they don't process escape characters like <code>\\n</code>, and are commonly used for multi-line text or simple template text. The <code>.trimIndent()</code> call strips the leading whitespace that comes from how the string is indented in your source file.`]
+},
+
+{
+eyebrow:"Step 5 · Operators",
+title:"Arithmetic, comparison, and logical operators",
+body:`
+<p>Kotlin's operators are largely what you'd expect from any C-family language, with a couple of differences worth flagging: equality (<code>==</code>) checks structural equality (calls <code>.equals()</code>) rather than reference identity by default, and there's a separate operator (<code>===</code>) specifically for reference identity.</p>
+`,
+codeBlocks:[{
+label:"Kotlin",
+lang:"kotlin",
+code:`val a = 10
+val b = 3
+
+println(a + b)   // 13
+println(a - b)   // 7
+println(a * b)   // 30
+println(a / b)   // 3  (integer division — truncates)
+println(a % b)   // 1  (remainder)
+
+println(a > b && b > 0)   // logical AND
+println(a < b || b == 3)  // logical OR
+println(!(a == b))        // logical NOT
+
+val s1 = "hi"
+val s2 = "hi"
+println(s1 == s2)    // true  — same content
+println(s1 === s2)   // often true for literals, but don't rely on it for objects`
+}],
+callouts:[`<strong>Integer division:</strong> dividing two <code>Int</code> values truncates toward zero rather than producing a decimal. If you need a decimal result, make at least one operand a <code>Double</code>: <code>10.0 / 3</code> gives <code>3.333...</code>.`]
+},
+
+{
+eyebrow:"Step 6 · Control flow",
+title:"if/else as an expression, and the when statement",
+body:`
+<p>In Kotlin, <strong>if</strong> can be used as a statement (just to branch) or as an <strong>expression</strong> that produces a value — this lets you assign the result of a branch directly to a variable instead of declaring the variable first and assigning it inside each branch.</p>
+<p><strong>when</strong> replaces Java's <code>switch</code> and is considerably more powerful: it can match exact values, ranges, types, and arbitrary boolean conditions, and like <code>if</code> it can also be used as an expression.</p>
+`,
+codeBlocks:[{
+label:"Kotlin — if as an expression",
+lang:"kotlin",
+code:`val score = 82
+
+// Traditional style
+var grade: String
+if (score >= 90) {
+    grade = "A"
+} else {
+    grade = "B or lower"
+}
+
+// Idiomatic Kotlin — if as an expression
+val grade2 = if (score >= 90) "A" else if (score >= 80) "B" else "C"`
+},{
+label:"Kotlin — when",
+lang:"kotlin",
+code:`val feedback = when {
+    score >= 90 -> "Excellent"
+    score >= 80 -> "Good job"
+    score >= 60 -> "Needs work"
+    else -> "See me after class"
+}
+
+// Matching exact values, like a switch
+val day = 3
+val name = when (day) {
+    1, 7 -> "Weekend"
+    2, 3, 4, 5, 6 -> "Weekday"
+    else -> "Invalid"
+}
+
+// Matching a type
+fun describe(x: Any): String = when (x) {
+    is Int -> "An integer: $x"
+    is String -> "A string of length \${x.length}"
+    else -> "Something else"
+}`
+}],
+callouts:[`<strong>else is mandatory</strong> when <code>when</code> is used as an expression (to assign its result to something) — the compiler needs to know every possible case is handled. It's optional if <code>when</code> is just used as a statement to branch execution.`]
+},
+
+{
+eyebrow:"Step 7 · Loops",
+title:"for, while, ranges, and loop control",
+body:`
+<p>Kotlin's <strong>for</strong> loop iterates over anything "iterable" — most commonly a range or a collection — rather than using the C-style three-part header Java requires. Ranges are written with <code>..</code> (inclusive) or <code>until</code> (exclusive of the upper bound), and can be stepped or reversed.</p>
+`,
+codeBlocks:[{
+label:"Kotlin — for & ranges",
+lang:"kotlin",
+code:`for (i in 1..5) {
+    println(i)              // 1 2 3 4 5
+}
+
+for (i in 1 until 5) {
+    println(i)              // 1 2 3 4 (5 excluded)
+}
+
+for (i in 10 downTo 1 step 2) {
+    println(i)              // 10 8 6 4 2
+}
+
+val items = listOf("a", "b", "c")
+for (item in items) {
+    println(item)
+}
+
+for ((index, item) in items.withIndex()) {
+    println("$index: $item")
+}`
+},{
+label:"Kotlin — while & loop control",
+lang:"kotlin",
+code:`var attempts = 0
+while (attempts < 3) {
+    attempts++
+}
+
+var n = 10
+do {
+    n--
+} while (n > 5)        // do-while always runs the body at least once
+
+for (i in 1..10) {
+    if (i == 3) continue     // skip this iteration
+    if (i == 7) break        // exit the loop entirely
+    println(i)
+}`
+}]
+},
+
+{
+eyebrow:"Step 8 · Functions",
+title:"Parameters, defaults, named arguments, and vararg",
+body:`
+<p>Functions are declared with <strong>fun</strong>. A major convenience over Java: parameters can have <strong>default values</strong>, so callers can omit them, and arguments can be passed by <strong>name</strong> in any order — both of which remove the need for the overloaded-method patterns Java relies on.</p>
+`,
+codeBlocks:[{
+label:"Kotlin — defaults & named args",
+lang:"kotlin",
+code:`fun greet(name: String, formal: Boolean = false, punctuation: String = "!"): String {
+    return if (formal) "Good day, $name." else "Hey $name$punctuation"
+}
+
+fun main() {
+    println(greet("Sam"))                                  // uses both defaults
+    println(greet("Dr. Lee", formal = true))                // named argument
+    println(greet(name = "Ana", punctuation = "?!"))        // skip the middle param entirely
+}`
+},{
+label:"Kotlin — single-expression & vararg",
+lang:"kotlin",
+code:`// Single-expression functions can skip braces and "return"
+fun square(x: Int) = x * x
+
+// vararg accepts any number of arguments of that type
+fun sum(vararg numbers: Int): Int {
+    var total = 0
+    for (n in numbers) total += n
+    return total
+}
+
+println(sum(1, 2, 3, 4))   // 10
+println(sum())              // 0`
+}],
+callouts:[`<strong>Recursion</strong> works exactly as you'd expect — a function can call itself. A factorial function, for example: <code>fun factorial(n: Int): Int = if (n <= 1) 1 else n * factorial(n - 1)</code>.`]
+},
+
+{
+eyebrow:"Step 9 · Lambdas",
+title:"Higher-order functions and lambda expressions",
+body:`
+<p>A <strong>lambda</strong> is a small, unnamed function you can pass around as a value — store it in a variable, pass it as an argument, or return it from another function. Functions that accept or return other functions are called <strong>higher-order functions</strong>, and they're used constantly in Kotlin, especially with collections (covered in Step 16) and with Android UI callbacks like button clicks.</p>
+`,
+codeBlocks:[{
+label:"Kotlin",
+lang:"kotlin",
+code:`// A lambda stored in a variable
+val double: (Int) -> Int = { x -> x * 2 }
+println(double(5))     // 10
+
+// A function that accepts a lambda as a parameter
+fun repeatAction(times: Int, action: () -> Unit) {
+    for (i in 1..times) action()
+}
+
+repeatAction(3) {
+    println("Hello!")
+}
+
+// Kotlin's implicit single-parameter name: "it"
+val numbers = listOf(1, 2, 3, 4)
+val squared = numbers.map { it * it }
+println(squared)   // [1, 4, 9, 16]`
+}],
+callouts:[`<strong>Trailing lambda syntax:</strong> when a function's last parameter is a lambda, Kotlin lets you write it outside the parentheses — that's why <code>repeatAction(3) { println("Hello!") }</code> looks like a built-in control structure rather than a normal function call. This same pattern is exactly what makes <code>setOnClickListener { ... }</code> read so cleanly in Android code.`]
+},
+
+{
+eyebrow:"Step 10 · Null safety",
+title:"The single biggest reason Kotlin exists",
+body:`
+<p>In Java, almost any reference can secretly be <code>null</code>, and the compiler gives you no warning — the crash only happens at runtime when you try to use it, producing the infamous <em>NullPointerException</em>. Kotlin closes this gap at the type level: a regular type like <strong>String</strong> can never hold null. If a variable genuinely might be absent, you mark its type with a question mark — <strong>String?</strong> — and from that point on, the compiler <em>forces</em> you to handle the null case before you're allowed to use the value.</p>
+`,
+codeBlocks:[{
+label:"Kotlin — declaring nullable types",
+lang:"kotlin",
+code:`var name: String = "Sam"        // can never be null
+var nickname: String? = null    // explicitly allowed to be null
+
+// This would fail to compile — nickname might be null:
+// println(nickname.length)`
+},{
+label:"Kotlin — handling nulls safely",
+lang:"kotlin",
+code:`// Safe call: returns null instead of crashing if nickname is null
+println(nickname?.length)
+
+// Elvis operator: provide a fallback value when the left side is null
+val length = nickname?.length ?: 0
+
+// let: only run this block if the value is non-null
+nickname?.let {
+    println("Nickname is $it")
+}
+
+// Not-null assertion — throws if null. Use sparingly, only when you're certain.
+// println(nickname!!.length)`
+}],
+callouts:[
+  `<strong>Avoid <code>!!</code> wherever you can.</strong> It re-introduces the exact crash Kotlin's type system was designed to prevent. Reach for <code>?.</code>, <code>?:</code>, or <code>let</code> instead — they handle the null case explicitly rather than gambling on it not happening.`,
+  `<strong>lateinit:</strong> for a non-null property you can't initialize immediately (common in Android, e.g. a view reference set up in <code>onCreate</code>), use <code>lateinit var</code> instead of making the type nullable. It tells the compiler "trust me, this will be set before it's used."`
+]
+},
+
+{
+eyebrow:"Step 11 · Classes & properties",
+title:"Constructors, properties, and init blocks",
+body:`
+<p>Classes are declared with <strong>class</strong>. Kotlin lets you declare constructor parameters directly in the class header — if you mark them <code>val</code> or <code>var</code>, they automatically become properties of the class, with no separate field declarations or assignment code needed.</p>
+`,
+codeBlocks:[{
+label:"Kotlin",
+lang:"kotlin",
+code:`class Dog(val name: String, var age: Int) {
+
+    val isPuppy: Boolean
+        get() = age < 1
+
+    init {
+        println("$name has been created, age $age")
+    }
+
+    fun bark(): String = "$name says woof!"
+
+    fun haveBirthday() {
+        age += 1
+    }
+}
+
+fun main() {
+    val rex = Dog("Rex", 3)     // init block runs here
+    println(rex.bark())
+    rex.haveBirthday()
+    println(rex.age)            // 4
+    println(rex.isPuppy)        // false — computed property
+}`
+}],
+callouts:[`<strong>init blocks</strong> run as part of object construction, in the order they appear, right after the constructor parameters are assigned. A class can have multiple <code>init</code> blocks if needed, though one is typical. A <strong>computed property</strong> like <code>isPuppy</code> above has no backing field — it recalculates its value via <code>get()</code> every time it's read.`]
+},
+
+{
+eyebrow:"Step 12 · Inheritance & interfaces",
+title:"extends through colon, abstract classes, and interfaces",
+body:`
+<p>Kotlin classes are <strong>final</strong> (cannot be inherited from) by default — a deliberate safety choice. To allow inheritance, mark the parent class <code>open</code>. A subclass is declared with a colon followed by the parent's name and constructor call, and overridden members must be marked <code>override</code> (Kotlin requires this explicitly, unlike Java's optional <code>@Override</code>).</p>
+`,
+codeBlocks:[{
+label:"Kotlin — inheritance",
+lang:"kotlin",
+code:`open class Animal(val name: String) {
+    open fun speak(): String = "$name makes a sound."
+}
+
+class Dog(name: String) : Animal(name) {
+    override fun speak(): String = "$name barks."
+}
+
+class Cat(name: String) : Animal(name) {
+    override fun speak(): String = "$name meows."
+}
+
+fun main() {
+    val animals: List<Animal> = listOf(Dog("Rex"), Cat("Tom"))
+    for (a in animals) {
+        println(a.speak())     // polymorphism: each calls its own override
+    }
+}`
+},{
+label:"Kotlin — interfaces & abstract classes",
+lang:"kotlin",
+code:`interface Movable {
+    fun move(): String              // no body — must be implemented
+    fun describe(): String = "I can move"   // default implementation allowed
+}
+
+abstract class Vehicle(val wheels: Int) {
+    abstract fun honk(): String     // subclasses must implement this
+    fun wheelCount() = "$wheels wheels"   // shared, concrete implementation
+}
+
+class Car : Vehicle(4), Movable {
+    override fun honk() = "Beep!"
+    override fun move() = "Driving on the road"
+}`
+}],
+callouts:[`<strong>Interface vs abstract class:</strong> a class can implement <em>multiple</em> interfaces but extend only <em>one</em> class (abstract or otherwise). Use an interface to describe a capability (anything "Movable"), and an abstract class when you want to share actual state or implemented behavior among related subclasses.`]
+},
+
+{
+eyebrow:"Step 13 · Special class types",
+title:"Data classes, enum classes, and sealed classes",
+body:`
+<p>Kotlin provides several specialized class declarations that remove huge amounts of boilerplate for very common patterns. A <strong>data class</strong> is meant purely to hold values — the compiler automatically generates <code>equals()</code>, <code>hashCode()</code>, <code>toString()</code>, and a <code>copy()</code> function. An <strong>enum class</strong> represents a fixed, named set of options. A <strong>sealed class</strong> represents a restricted hierarchy — useful for modeling things like "a network call's result is exactly one of: Loading, Success, or Error," with the compiler able to verify you've handled every case.</p>
+`,
+codeBlocks:[{
+label:"Kotlin — data class",
+lang:"kotlin",
+code:`data class User(val id: Int, val username: String)
+
+fun main() {
+    val u1 = User(1, "ana")
+    val u2 = u1.copy(username = "ana_dev")   // copy with one field changed
+
+    println(u1)            // User(id=1, username=ana)
+    println(u1 == u2)      // false — content differs
+}`
+},{
+label:"Kotlin — enum class",
+lang:"kotlin",
+code:`enum class Direction { NORTH, SOUTH, EAST, WEST }
+
+fun describe(d: Direction) = when (d) {
+    Direction.NORTH -> "Up"
+    Direction.SOUTH -> "Down"
+    Direction.EAST -> "Right"
+    Direction.WEST -> "Left"
+}`
+},{
+label:"Kotlin — sealed class",
+lang:"kotlin",
+code:`sealed class NetworkResult
+data class Success(val data: String) : NetworkResult()
+data class Error(val message: String) : NetworkResult()
+object Loading : NetworkResult()
+
+fun handle(result: NetworkResult) = when (result) {
+    is Success -> "Got: \${result.data}"
+    is Error -> "Failed: \${result.message}"
+    is Loading -> "Please wait..."
+    // no "else" needed — the compiler knows these are the only options
+}`
+}]
+},
+
+{
+eyebrow:"Step 14 · Objects & singletons",
+title:"object declarations and companion objects",
+body:`
+<p>The <strong>object</strong> keyword declares a class that has exactly one instance, created automatically the first time it's used — this is Kotlin's built-in, language-level way of writing the singleton pattern, with none of the manual setup Java requires.</p>
+<p>A <strong>companion object</strong> lives inside a class and lets you attach functions or properties to the class itself rather than to individual instances — filling the role Java's <code>static</code> keyword plays.</p>
+`,
+codeBlocks:[{
+label:"Kotlin",
+lang:"kotlin",
+code:`object AppConfig {
+    var apiUrl = "https://api.example.com"
+    fun describe() = "Connected to $apiUrl"
+}
+
+println(AppConfig.describe())   // no instantiation needed — only one exists
+
+
+class User private constructor(val id: Int, val username: String) {
+    companion object {
+        fun create(username: String): User {
+            val nextId = (1..1000).random()
+            return User(nextId, username)
+        }
+    }
+}
+
+val u = User.create("ana")   // called on the class, like a static method`
+}]
+},
+
+{
+eyebrow:"Step 15 · Collections",
+title:"List, Set, Map, and functional-style operations",
+body:`
+<p>Kotlin distinguishes <strong>read-only</strong> and <strong>mutable</strong> collection interfaces. <code>listOf()</code> creates a read-only list; <code>mutableListOf()</code> creates one you can add to or remove from. The same pattern applies to <code>Set</code> and <code>Map</code>. Collections also support a rich set of functional-style operations — <code>filter</code>, <code>map</code>, <code>sortedBy</code>, <code>reduce</code>, and more — that let you transform data in a single readable chain instead of writing manual loops.</p>
+`,
+codeBlocks:[{
+label:"Kotlin — List & MutableList",
+lang:"kotlin",
+code:`val numbers = listOf(4, 8, 15, 16, 23, 42)     // read-only
+val names = mutableListOf("Sam", "Lee")        // mutable
+
+names.add("Ana")
+names.removeAt(0)
+println(names)    // [Lee, Ana]`
+},{
+label:"Kotlin — Map",
+lang:"kotlin",
+code:`val ages = mapOf("Sam" to 28, "Lee" to 34)
+println(ages["Sam"])          // 28
+println(ages["Unknown"])      // null — no entry for that key
+
+val mutableAges = mutableMapOf<String, Int>()
+mutableAges["Ana"] = 31
+
+for ((name, age) in ages) {
+    println("$name is $age")
+}`
+},{
+label:"Kotlin — functional operations",
+lang:"kotlin",
+code:`val evens = numbers.filter { it % 2 == 0 }
+val doubled = numbers.map { it * 2 }
+val total = numbers.sum()
+val sorted = numbers.sortedDescending()
+val anyOver40 = numbers.any { it > 40 }
+val combined = numbers.filter { it > 10 }.map { it * 10 }.sum()`
+}],
+tryit:"Try chaining your own pipeline: numbers.filter { it % 2 != 0 }.map { it + 1 }.sorted() — and predict the result before running it."
+},
+
+{
+eyebrow:"Step 16 · Extension functions",
+title:"Adding behavior to existing types",
+body:`
+<p>An <strong>extension function</strong> lets you add a new function to a type you don't own — including built-in types like <code>String</code> or <code>Int</code> — without modifying its source code or inheriting from it. Under the hood it's just a regular function called with different syntax, but it reads as if the type itself gained a new capability. This is used heavily throughout the Android Kotlin ecosystem, including in Jetpack libraries.</p>
+`,
+codeBlocks:[{
+label:"Kotlin",
+lang:"kotlin",
+code:`fun String.isPalindrome(): Boolean {
+    val cleaned = this.lowercase().replace(" ", "")
+    return cleaned == cleaned.reversed()
+}
+
+fun main() {
+    println("Racecar".isPalindrome())     // true
+    println("Hello".isPalindrome())       // false
+}`
+}],
+callouts:[`<strong>Note:</strong> inside an extension function, <code>this</code> refers to the instance the function was called on — here, the actual string being checked.`]
+},
+
+{
+eyebrow:"Step 17 · Coroutines",
+title:"Asynchronous code without callback nesting",
+body:`
+<p>Mobile apps constantly need to do things that take time — network requests, database reads, file access — without freezing the screen while waiting. Kotlin's <strong>coroutines</strong> let you write that asynchronous code in a normal, top-to-bottom, sequential-looking style, instead of the deeply nested callback patterns older approaches required.</p>
+<p>A function that can pause and resume is marked <strong>suspend</strong>. Coroutines are started with a <strong>coroutine builder</strong> like <code>launch</code> (fire-and-forget) or <code>async</code> (returns a result you can wait for), inside a <strong>CoroutineScope</strong> that controls their lifetime.</p>
+`,
+codeBlocks:[{
+label:"Kotlin",
+lang:"kotlin",
+code:`import kotlinx.coroutines.*
+
+suspend fun fetchUserName(): String {
+    delay(1000)              // simulates a network call, without blocking the thread
+    return "Sam"
+}
+
+fun main() = runBlocking {
+    println("Starting...")
+    val name = fetchUserName()      // suspends here, doesn't block other work
+    println("Got: $name")
+}`
+}],
+callouts:[`<strong>In an actual Android app:</strong> you typically launch coroutines tied to a screen's lifecycle using <code>lifecycleScope.launch { ... }</code> or, inside a ViewModel, <code>viewModelScope.launch { ... }</code> — both automatically cancel the coroutine if the screen is destroyed, preventing wasted work and crashes.`]
+},
+
+{
+eyebrow:"Step 18 · Where this goes next",
+title:"Kotlin inside an actual Android app",
+body:`
+<p>Every concept in this course is plain Kotlin — it behaves identically whether it's running on Android, a backend server, or your laptop. Inside an Android project specifically, you'll use everything you've learned to write <strong>Activities</strong> (a screen) and, in modern apps, <strong>Composables</strong> — functions marked <code>@Composable</code> that describe UI declaratively using Jetpack Compose.</p>
+`,
+codeBlocks:[{
+label:"Kotlin — a minimal Activity",
+lang:"kotlin",
+code:`class MainActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        val button = findViewById<Button>(R.id.signInButton)
+        button.setOnClickListener {
+            // the lambda syntax from Step 9, used as a click handler
+            println("Button tapped")
+        }
+    }
+}`
+},{
+label:"Kotlin — a minimal Composable",
+lang:"kotlin",
+code:`@Composable
+fun Greeting(name: String) {
+    Text(text = "Hello, $name!")    // string templates from Step 4, in real UI
+}`
+}],
+callouts:[`<strong>Recognize the pattern:</strong> the Activity above uses inheritance (Step 12), a nullable parameter (Step 10), and a trailing lambda (Step 9) — nothing in real Android code is a new concept on top of what this course covered; it's the same handful of Kotlin building blocks, recombined.`]
+},
+
+];
+
+let current = 0;
+const nav = document.getElementById('stepNav');
+const content = document.getElementById('content');
+const progressFill = document.getElementById('progressFill');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const stepLabel = document.getElementById('stepLabel');
+
+function shortTitle(t){ return t.split(' ').slice(0,3).join(' '); }
+
+function renderNav(){
+  nav.innerHTML = steps.map((s,i)=>
+    `<button class="step-pill ${i===current?'active':''} ${i<current?'done':''}" data-i="${i}">${i+1}. ${shortTitle(s.title)}</button>`
+  ).join('');
+  nav.querySelectorAll('.step-pill').forEach(btn=>{
+    btn.addEventListener('click', ()=>{ current = parseInt(btn.dataset.i); render(); });
+  });
+}
+
+function render(){
+  const s = steps[current];
+  let html = `<p class="step-eyebrow">${s.eyebrow}</p><h2 class="step-title">${s.title}</h2><div class="step-body">${s.body}</div>`;
+  if (s.codeBlocks) {
+    s.codeBlocks.forEach(cb=>{
+      html += `<div class="codeblock"><div class="label">${cb.label}</div><pre><code class="language-${cb.lang}">${esc(cb.code)}</code></pre></div>`;
+    });
+  }
+  if (s.callouts) {
+    s.callouts.forEach(c=>{ html += `<div class="callout">${c}</div>`; });
+  }
+  if (s.tryit) {
+    html += `<div class="tryit"><strong>Try it yourself</strong>${s.tryit}</div>`;
+  }
+  content.innerHTML = html;
+  if (window.hljs) { content.querySelectorAll('pre code').forEach(b=>hljs.highlightElement(b)); }
+  progressFill.style.width = `${((current+1)/steps.length)*100}%`;
+  prevBtn.disabled = current===0;
+  nextBtn.textContent = current===steps.length-1 ? "Done ✓" : "Next →";
+  stepLabel.textContent = `${current+1} / ${steps.length}`;
+  renderNav();
+  content.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+prevBtn.addEventListener('click', ()=>{ if(current>0){ current--; render(); } });
+nextBtn.addEventListener('click', ()=>{ if(current<steps.length-1){ current++; render(); } });
+
+render();
+</script>
+</body>
+</html>

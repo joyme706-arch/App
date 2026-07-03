@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BetPawa 1X2 Pattern Matrix Engine</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --accent-green: #8cdd29;
+            --accent-teal: #2aa59f;
+            --accent-yellow: #d8af19;
+            --danger-red: #f61111;
+            --text-light: #ffffff;
+        }
+
+        body {
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Fixed Navigation Header */
+        .big {
+            height: 60px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            background-color: #2a1b4e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        .fb, .sb, .tb {
+            color: var(--text-light);
+            width: 110px;
+            height: 40px;
+            font-weight: bolder;
+            font-size: 14px;
+            border: none;
+            border-radius: 8px;
+            background-color: #000000;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .fb:active, .sb:active, .tb:active {
+            border: 2px solid var(--accent-teal);
+            color: var(--accent-yellow);
+            background-color: var(--danger-red);
+        }
+
+        /* Container Sections */
+        .first, .second, .last {
+            width: 90%;
+            max-width: 630px;
+            display: none;
+            margin-top: 90px;
+            margin-bottom: 40px;
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            box-sizing: border-box;
+        }
+
+        /* Input Rows Configuration */
+        .row-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #333;
+        }
+
+        select {
+            width: 80px;
+            height: 30px;
+            background-color: #333;
+            color: #fff;
+            border: 1px solid #555;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        input[type="number"] {
+            width: 50px;
+            height: 26px;
+            text-align: center;
+            background-color: #333;
+            color: var(--accent-green);
+            border: 1px solid #555;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        label, p {
+            color: var(--accent-green);
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* Action Buttons */
+        .b1, .b2, .action-btn, .export-btn {
+            border: none;
+            font-family: inherit;
+            font-weight: bold;
+            font-size: 16px;
+            color: #000;
+            background-color: var(--accent-green);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            border-radius: 8px;
+            width: 100%;
+            height: 45px;
+            margin-top: 15px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .b1:hover, .b2:hover, .action-btn:hover {
+            background-color: #76bc21;
+        }
+
+        .export-btn {
+            background-color: var(--accent-yellow);
+            color: #000;
+            margin-bottom: 15px;
+        }
+
+        .nav-controls {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            flex: 1;
+            height: 35px;
+            background-color: var(--accent-teal);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Result View Styles */
+        .result-block {
+            background: #252525;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 5px solid var(--accent-teal);
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        /* Analytics Specific Styles */
+        .alert-box {
+            background: #2b1c1c;
+            border: 1px solid var(--danger-red);
+            color: #ff8888;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+        .info-box {
+            background: #1c2b29;
+            border: 1px solid var(--accent-teal);
+            color: #88ffeb;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Tab Selection Bar -->
+    <div class="big">
+        <button class="fb" onclick="fb()">Games</button>
+        <button class="sb" onclick="sb()">Outcomes</button>
+        <button class="tb" onclick="tb()">Results</button>
+    </div>
+
+    <!-- Tab 1: Games Form -->
+    <div class="first">
+        <button class="export-btn" onclick="exportGamesCSV()">EXPORT GAMES TO CSV</button>
+        <div id="games-inputs"></div>
+        <button class="b1" onclick="b1()">ADD GAMES WEEK</button>
+    </div>
+
+    <!-- Tab 2: Outcomes Form -->
+    <div class="second">
+        <button class="export-btn" onclick="exportOutcomesCSV()">EXPORT OUTCOMES TO CSV</button>
+        <div id="outcomes-inputs"></div>
+        <button class="b2" onclick="b2()">ADD OUTCOMES WEEK</button>
+    </div>
+
+    <!-- Tab 3: Display Results & Pattern Analytics Engine -->
+    <div class="last">
+        <div>
+            <label for="season">Choose a Season:</label>
+            <input type="number" class="season" style="width: 70px; height: 28px; margin-left: 10px;">
+            <button class="action-btn" onclick="display()" style="width: auto; padding: 5px 15px; height: 34px; margin-top: 0;">Display</button>
+            
+            <div class="next" style="display: none;">
+                <div class="nav-controls">
+                    <button class="nav-btn" onclick="previous()">Previous Matchday</button>
+                    <button class="nav-btn" onclick="next()">Next Matchday</button>
+                </div>
+            </div>
+            <p class="matchday"></p>
+        </div> 
+        
+        <div id="analytics-panel"></div>
+        <div class="result"></div>
+    </div>
+
+    <script>
+        document.querySelector('.first').style.display = 'block';
+
+        const teams = ["ARS", "AST", "EVE", "LIV", "CHE", "MUN", "MCI", "BRE", "BHA", "LEE", "SUN", "NOT", "FUL", "NEW", "TOT", "CRY", "BUR", "WOL", "WHU", "BOU"];
+
+        function buildInputForms() {
+            let gamesHtml = '';
+            let outcomesHtml = '';
+            for(let i = 1; i <= 10; i++) {
+                let options = `<option value=""></option>` + teams.map(t => `<option value="${t}">${t}</option>`).join('');
+                gamesHtml += `
+                <div class="row-container">
+                    <select class="c-home-${i}">${options}</select>
+                    <input type="number" class="input-g1-${i}" placeholder="H" step="0.01">
+                    <input type="number" class="input-g2-${i}" placeholder="D" step="0.01">
+                    <input type="number" class="input-g3-${i}" placeholder="A" step="0.01">
+                    <select class="c-away-${i}">${options}</select>
+                </div>`;
+
+                outcomesHtml += `
+                <div class="row-container">
+                    <select class="cc-home-${i}">${options}</select>
+                    <input type="number" class="input-o1-${i}" placeholder="H">
+                    <input type="number" class="input-o2-${i}" placeholder="A">
+                    <select class="cc-away-${i}">${options}</select>
+                </div>`;
+            }
+            document.getElementById('games-inputs').innerHTML = gamesHtml;
+            document.getElementById('outcomes-inputs').innerHTML = outcomesHtml;
+        }
+        buildInputForms();
+
+        let first = JSON.parse(localStorage.getItem('first')) || [];
+        let second = JSON.parse(localStorage.getItem('second')) || [];
+        let Match = 1;
+
+        function b1() {
+            let weeklyGamesData = {};
+            for(let i = 1; i <= 10; i++) {
+                weeklyGamesData[`home_${i}`] = document.querySelector(`.c-home-${i}`).value;
+                weeklyGamesData[`g1_${i}`] = document.querySelector(`.input-g1-${i}`).value;
+                weeklyGamesData[`g2_${i}`] = document.querySelector(`.input-g2-${i}`).value;
+                weeklyGamesData[`g3_${i}`] = document.querySelector(`.input-g3-${i}`).value;
+                weeklyGamesData[`away_${i}`] = document.querySelector(`.c-away-${i}`).value;
+            }
+            first.push(weeklyGamesData);
+            localStorage.setItem('first', JSON.stringify(first));
+            alert("Matchday bundle added successfully!");
+        }
+
+        function b2() {
+            let weeklyOutcomesData = {};
+            for(let i = 1; i <= 10; i++) {
+                weeklyOutcomesData[`home_${i}`] = document.querySelector(`.cc-home-${i}`).value;
+                weeklyOutcomesData[`o1_${i}`] = document.querySelector(`.input-o1-${i}`).value;
+                weeklyOutcomesData[`o2_${i}`] = document.querySelector(`.input-o2-${i}`).value;
+                weeklyOutcomesData[`away_${i}`] = document.querySelector(`.cc-away-${i}`).value;
+            }
+            second.push(weeklyOutcomesData);
+            localStorage.setItem('second', JSON.stringify(second));
+            alert("Outcome tracking parameters saved!");
+        }
+
+        // --- Core 1X2 Patterns Mathematical Analysis Machine ---
+        function runAlgorithmsAnalytics(currentIndex) {
+            let historicalOutcomes = second.slice(0, currentIndex);
+            if(historicalOutcomes.length < 2) return "";
+
+            let teamStreaks = {}; 
+            let teamDrawlessGames = {};
+
+            teams.forEach(t => {
+                teamStreaks[t] = 0;
+                teamDrawlessGames[t] = 0;
+            });
+
+            // Process data trends backwards from current match frame
+            historicalOutcomes.forEach((week) => {
+                for(let i=1; i<=10; i++) {
+                    let hTeam = week[`home_${i}`];
+                    let aTeam = week[`away_${i}`];
+                    let hScore = parseInt(week[`o1_${i}`]);
+                    let aScore = parseInt(week[`o2_${i}`]);
+
+                    if(!hTeam || !aTeam || isNaN(hScore) || isNaN(aScore)) continue;
+
+                    if(hScore > aScore) { // Home Win (1)
+                        teamStreaks[hTeam] = (teamStreaks[hTeam] >= 0) ? teamStreaks[hTeam] + 1 : 1;
+                        teamStreaks[aTeam] = 0;
+                        teamDrawlessGames[hTeam]++;
+                        teamDrawlessGames[aTeam]++;
+                    } else if (aScore > hScore) { // Away Win (2)
+                        teamStreaks[aTeam] = (teamStreaks[aTeam] >= 0) ? teamStreaks[aTeam] + 1 : 1;
+                        teamStreaks[hTeam] = 0;
+                        teamDrawlessGames[hTeam]++;
+                        teamDrawlessGames[aTeam]++;
+                    } else { // Draw (X)
+                        teamStreaks[hTeam] = 0;
+                        teamStreaks[aTeam] = 0;
+                        teamDrawlessGames[hTeam] = 0;
+                        teamDrawlessGames[aTeam] = 0;
+                    }
+                }
+            });
+
+            let alertsHtml = "";
+            let streakAlerts = [];
+            let drawlessAlerts = [];
+
+            teams.forEach(t => {
+                if(teamStreaks[t] >= 4) streakAlerts.push(`<b>${t}</b> (${teamStreaks[t]} Wins row)`);
+                if(teamDrawlessGames[t] >= 6) drawlessAlerts.push(`<b>${t}</b> (${teamDrawlessGames[t]} matches without X)`);
+            });
+
+            if(streakAlerts.length > 0) {
+                alertsHtml += `<div class="alert-box">⚠️ <b>Rotation Cap Hazard:</b> ${streakAlerts.join(', ')} are overperforming. Algorithmic balancing odds corrections likely upcoming.</div>`;
+            }
+            if(drawlessAlerts.length > 0) {
+                alertsHtml += `<div class="info-box">📊 <b>Draw Deficit Target Loop:</b> ${drawlessAlerts.join(', ')} are undergoing prolonged draw-less runs. Monitor upcoming draw prices closely.</div>`;
+            }
+
+            return alertsHtml;
+        }
+
+        function display() {
+            let seasonInput = document.querySelector('.season').value;
+            if (seasonInput === '' || Number(seasonInput) <= 0) {
+                document.querySelector('.result').innerHTML = `<p>Error: Input a valid Season sequence.</p>`;
+                return;
+            }
+            Match = (Number(seasonInput) * 38) - 37;
+            disply();
+        }
+
+        function disply() {
+            let targetIndex = Match - 1;
+
+            if (targetIndex < first.length && targetIndex < second.length) {
+                document.querySelector('.next').style.display = 'block';
+                
+                // Fire Analytics Calculations
+                document.getElementById('analytics-panel').innerHTML = runAlgorithmsAnalytics(targetIndex);
+
+                let gamesData = first[targetIndex];
+                let outcomesData = second[targetIndex];
+                
+                let htmlContent = `<h3>Matchday Progress Frame: ${Match}</h3>`;
+                
+                htmlContent += `<div class="result-block"><h4>Fixture Odds Set (Implied Probabilities)</h4>`;
+                for(let i = 1; i <= 10; i++) {
+                    let g1 = parseFloat(gamesData[`g1_${i}`]) || 0;
+                    let g2 = parseFloat(gamesData[`g2_${i}`]) || 0;
+                    let g3 = parseFloat(gamesData[`g3_${i}`]) || 0;
+                    
+                    let ip1 = g1 ? ((1/g1)*100).toFixed(0) : '?';
+                    let ip2 = g2 ? ((1/g2)*100).toFixed(0) : '?';
+                    let ip3 = g3 ? ((1/g3)*100).toFixed(0) : '?';
+
+                    htmlContent += `
+                    <div class="result-row">
+                        <span><b>${gamesData[`home_${i}`]}</b> vs <b>${gamesData[`away_${i}`]}</b></span>
+                        <span>Odds Implied: [1: ${ip1}% | X: ${ip2}% | 2: ${ip3}%]</span>
+                    </div>`;
+                }
+                htmlContent += `</div>`;
+
+                htmlContent += `<div class="result-block" style="border-left-color: var(--accent-yellow);"><h4>Calculated Outcomes Outcome</h4>`;
+                for(let i = 1; i <= 10; i++) {
+                    let hS = parseInt(outcomesData[`o1_${i}`]);
+                    let aS = parseInt(outcomesData[`o2_${i}`]);
+                    let finalSign = "X";
+                    if(hS > aS) finalSign = "1";
+                    if(aS > hS) finalSign = "2";
+
+                    htmlContent += `
+                    <div class="result-row">
+                        <span><b>${outcomesData[`home_${i}`]}</b> [${outcomesData[`o1_${i}`]} - ${outcomesData[`o2_${i}`]}] <b>${outcomesData[`away_${i}`]}</b></span>
+                        <span style="color:var(--accent-yellow); font-weight:bold;">Sign Matrix: [ ${finalSign} ]</span>
+                    </div>`;
+                }
+                htmlContent += `</div>`;
+
+                document.querySelector('.result').innerHTML = htmlContent;
+            } else {
+                document.querySelector('.next').style.display = 'none';
+                document.getElementById('analytics-panel').innerHTML = "";
+                document.querySelector('.result').innerHTML = `<p>Data Notice: Targeted Matchday block entry is missing.</p>`;
+            }
+        }
+
+        function next() { if (Match < first.length && Match < second.length) { Match += 1; disply(); } else { alert("End of logs reached."); } }
+        function previous() { if (Match > 1) { Match -= 1; disply(); } else { alert("Initial starting data entry."); } }
+
+        function exportGamesCSV() {
+            if (first.length === 0) return alert("No entries found.");
+            let csv = ["Matchday,Match_Number,Home_Team,Odds_Home,Odds_Draw,Odds_Away,Away_Team"];
+            first.forEach((e, idx) => {
+                for (let i = 1; i <= 10; i++) csv.push(`${idx+1},${i},${e[`home_${i}`]},${e[`g1_${i}`]},${e[`g2_${i}`]},${e[`g3_${i}`]},${e[`away_${i}`]}`);
+            });
+            downloadCSV(csv.join("\n"), "vFL_Games_Odds.csv");
+        }
+
+        function exportOutcomesCSV() {
+            if (second.length === 0) return alert("No entries found.");
+            let csv = ["Matchday,Match_Number,Home_Team,Score_Home,Score_Away,Away_Team,Outcome_Sign"];
+            second.forEach((e, idx) => {
+                for (let i = 1; i <= 10; i++) {
+                    let hS = parseInt(e[`o1_${i}`]); let aS = parseInt(e[`o2_${i}`]);
+                    let sign = isNaN(hS)||isNaN(aS) ? "?" : (hS>aS ? "1" : (aS>hS ? "2" : "X"));
+                    csv.push(`${idx+1},${i},${e[`home_${i}`]},${hS},${aS},${e[`away_${i}`]},${sign}`);
+                }
+            });
+            downloadCSV(csv.join("\n"), "vFL_Outcomes_Results.csv");
+        }
+
+        function downloadCSV(csv, name) {
+            let blob = new Blob([csv], { type: 'text/csv;' });
+            let link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = name;
+            link.click();
+        }
+
+        function fb() { document.querySelector('.first').style.display='block'; document.querySelector('.second').style.display='none'; document.querySelector('.last').style.display='none'; }
+        function sb() { document.querySelector('.first').style.display='none'; document.querySelector('.second').style.display='block'; document.querySelector('.last').style.display='none'; }
+        function tb() { document.querySelector('.first').style.display='none'; document.querySelector('.second').style.display='none'; document.querySelector('.last').style.display='block'; }
+    </script>
+</body>
+</html>

@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn C++ for Android (NDK) — Complete Step by Step</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<style>
+  :root{
+    --bg:#0a131c; --panel:#0f1f2e; --panel-2:#132736; --text:#e6eef5; --muted:#8fa9bd;
+    --accent:#3a92d8; --accent-soft:#3a92d822; --code-bg:#0c1924; --border:#1c3349;
+    --font-display:'Georgia', serif; --font-body:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono:'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font-body);-webkit-font-smoothing:antialiased;}
+  a{color:var(--accent);}
+  .app{max-width:920px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;}
+  header.hero{padding:28px 20px 20px;border-bottom:1px solid var(--border);background:radial-gradient(circle at 90% -10%, var(--accent-soft), transparent 60%), var(--panel);}
+  .kicker{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px;}
+  h1.title{font-family:var(--font-display);font-size:clamp(28px,7vw,40px);margin:0 0 6px;line-height:1.05;}
+  .sub{color:var(--muted);margin:0;font-size:15px;max-width:560px;}
+  .progress-track{height:4px;background:var(--border);border-radius:2px;margin-top:18px;overflow:hidden;}
+  .progress-fill{height:100%;background:var(--accent);width:0%;transition:width .35s ease;}
+  nav.steps{display:flex;gap:8px;overflow-x:auto;padding:14px 20px;border-bottom:1px solid var(--border);background:var(--panel);-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  nav.steps::-webkit-scrollbar{display:none;}
+  .step-pill{flex:0 0 auto;font-family:var(--font-mono);font-size:12.5px;padding:7px 13px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap;transition:all .15s ease;}
+  .step-pill.active{background:var(--accent);color:#0a131c;border-color:var(--accent);font-weight:600;}
+  .step-pill.done:not(.active){color:var(--text);border-color:var(--accent);}
+  main.content{flex:1;padding:28px 20px 40px;}
+  .step-eyebrow{font-family:var(--font-mono);font-size:12px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px;}
+  h2.step-title{font-family:var(--font-display);font-size:clamp(22px,5vw,28px);margin:0 0 16px;}
+  .step-body p{font-size:15.5px;line-height:1.7;color:#d4e2ee;margin:0 0 14px;}
+  .step-body ul,.step-body ol{font-size:15.5px;line-height:1.7;color:#d4e2ee;padding-left:22px;margin:0 0 14px;}
+  .step-body li{margin-bottom:7px;}
+  .step-body strong{color:var(--text);}
+  .step-body code{font-family:var(--font-mono);font-size:.92em;background:var(--panel-2);padding:1px 5px;border-radius:4px;}
+  .codeblock{background:var(--code-bg);border:1px solid var(--border);border-radius:10px;margin:18px 0;overflow:hidden;}
+  .codeblock .label{font-family:var(--font-mono);font-size:11px;color:var(--muted);padding:8px 14px;border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.08em;}
+  .codeblock pre{margin:0;padding:14px 16px;overflow-x:auto;}
+  .codeblock code{font-family:var(--font-mono);font-size:13.5px;line-height:1.55;background:transparent !important;padding:0 !important;}
+  .callout{border-left:3px solid var(--accent);background:var(--panel-2);padding:12px 16px;border-radius:0 8px 8px 0;font-size:14.5px;color:#c5dced;margin:18px 0;}
+  .callout strong{color:var(--accent);}
+  .tryit{border:1px dashed var(--border);border-radius:10px;padding:14px 16px;margin:18px 0;font-size:14.5px;color:var(--muted);}
+  .tryit strong{color:var(--text);display:block;margin-bottom:4px;font-family:var(--font-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;}
+  table.reftable{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px;}
+  table.reftable th, table.reftable td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);}
+  table.reftable th{color:var(--accent);font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;}
+  table.reftable code{font-family:var(--font-mono);font-size:12.5px;color:var(--text);background:transparent;}
+  footer.nav{position:sticky;bottom:0;display:flex;justify-content:space-between;gap:10px;padding:14px 20px;background:var(--panel);border-top:1px solid var(--border);}
+  .navbtn{font-family:var(--font-body);font-size:14px;font-weight:600;padding:11px 18px;border-radius:8px;border:1px solid var(--border);background:var(--panel-2);color:var(--text);cursor:pointer;flex:1;max-width:160px;}
+  .navbtn.primary{background:var(--accent);color:#0a131c;border-color:var(--accent);}
+  .navbtn:disabled{opacity:.35;cursor:not-allowed;}
+  .navbtn.center{flex:0 0 auto;max-width:none;font-family:var(--font-mono);font-size:12px;color:var(--muted);background:transparent;border:none;}
+  @media(min-width:700px){ .step-body p, .step-body ul, .step-body ol{font-size:16.5px;} }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <p class="kicker">Android Studio Language Track · Full Course</p>
+    <h1 class="title">Learn C++ (NDK)</h1>
+    <p class="sub">A complete walk through C++ for native Android development — from basic syntax to pointers, classes, the STL, and bridging back to Kotlin with JNI.</p>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </header>
+  <nav class="steps" id="stepNav"></nav>
+  <main class="content" id="content"></main>
+  <footer class="nav">
+    <button class="navbtn" id="prevBtn">← Back</button>
+    <button class="navbtn center" id="stepLabel"></button>
+    <button class="navbtn primary" id="nextBtn">Next →</button>
+  </footer>
+</div>
+
+<script>
+function esc(str){ return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+const steps = [
+
+{
+eyebrow:"Step 1 · Orientation",
+title:"Why C++ exists inside an Android project",
+body:`
+<p>The large majority of Android apps never need C++ at all — Kotlin and Java comfortably handle business logic, UI, networking, and storage. C++ enters the picture through the <strong>Android NDK</strong> (Native Development Kit), a set of tools that let you compile and run C/C++ code as part of an Android app, reserved for situations where you need either raw performance or to reuse existing native code.</p>
+<p>Typical reasons a real app reaches for the NDK: a game engine doing heavy real-time physics or rendering, custom audio or signal processing, image/video codecs, or wrapping an existing C/C++ library (for cryptography, compression, etc.) that has no Kotlin/Java equivalent. C++ compiles directly to native machine code for the device's processor (almost always ARM on phones), rather than running on a managed runtime like ART — that's the source of both its speed advantage and its lack of automatic memory management.</p>
+<p>This course covers C++ as a language in general, plus the specific bridge (JNI) that lets it talk to Kotlin code — but it does not require an Android device or emulator to follow most of the syntax, since plain C++ behaves identically anywhere it compiles.</p>
+`,
+callouts:[`<strong>Good to know:</strong> Android Studio includes a "Native C++" project template that sets up the entire native build pipeline (CMake) for you, with a working example already wired up through JNI — it's the fastest way to see the whole picture end to end before customizing it.`]
+},
+
+{
+eyebrow:"Step 2 · Setup",
+title:"How a C++ file becomes part of an Android app",
+body:`
+<p>Unlike Kotlin or Java, C++ source files aren't compiled by the same toolchain that builds the rest of your app — they go through a separate native build system, almost always <strong>CMake</strong>, configured by a file called <code>CMakeLists.txt</code> that lives in your project's native source folder.</p>
+<p>CMake's job is to describe which <code>.cpp</code> files to compile and what the resulting native library should be named. Gradle (Android's main build system) then invokes CMake automatically as part of building your app, and packages the resulting compiled library — a file ending in <code>.so</code> — inside your app, ready to be loaded at runtime.</p>
+`,
+codeBlocks:[{
+label:"CMakeLists.txt — minimal example",
+lang:"cmake",
+code:`cmake_minimum_required(VERSION 3.22.1)
+project("myapp")
+
+add_library(
+    native-lib
+    SHARED
+    native-lib.cpp
+)
+
+find_library(log-lib log)
+
+target_link_libraries(
+    native-lib
+    \${log-lib}
+)`
+}],
+callouts:[`<strong>You generally don't write this file from scratch.</strong> Creating a project from the "Native C++" template generates a working CMakeLists.txt automatically; you mainly add new <code>.cpp</code> filenames to it as your native code grows.`]
+},
+
+{
+eyebrow:"Step 3 · Your first program",
+title:"Variables, types, and the entry point",
+body:`
+<p>A standalone C++ program's execution starts in a function called <strong>main</strong>. Like Java, C++ requires you to declare a variable's type explicitly — there's no inference for ordinary variables, though the <code>auto</code> keyword (covered later) can infer a type from an initializer when it's already obvious.</p>
+`,
+codeBlocks:[{
+label:"C++ — hello.cpp",
+lang:"cpp",
+code:`#include <iostream>
+#include <string>
+
+int main() {
+    std::string name = "Android";
+    int version = 14;
+    version = version + 1;
+
+    std::cout << "Hello, " << name << " " << version << std::endl;
+    return 0;
+}`
+}],
+callouts:[`<strong>#include &lt;iostream&gt;</strong> pulls in the standard input/output library — C++ has no built-in printing keyword the way some languages do. <code>std::cout</code> ("character output") is chained together with the <code>&lt;&lt;</code> operator to build up what gets printed, and <code>std::endl</code> ends the line.`]
+},
+
+{
+eyebrow:"Step 4 · Types & operators",
+title:"Basic types and how they combine",
+body:`
+<p>C++'s fundamental types are close to C's: <code>int</code>, <code>long</code>, <code>float</code>, <code>double</code>, <code>char</code>, <code>bool</code>. Text uses <code>std::string</code> from the standard library (the older, more error-prone C-style <code>char*</code> string still exists but should generally be avoided in new code). Operators match what you've likely seen in Java or Kotlin.</p>
+`,
+codeBlocks:[{
+label:"C++",
+lang:"cpp",
+code:`int a = 10;
+double price = 19.99;
+char letter = 'A';
+bool isActive = true;
+std::string label = "score";
+
+int sum = a + 3;
+int remainder = a % 3;
+double half = a / 2.0;       // make at least one operand a double to avoid truncation
+
+bool result = (a > 5) && isActive;
+bool inverted = !isActive;
+
+auto inferred = 42;          // auto: type inferred from the initializer, here int`
+}],
+callouts:[`<strong>Integer division truncates,</strong> exactly as it does in Java and Kotlin: <code>a / 3</code> with <code>a = 10</code> gives <code>3</code>, discarding the remainder. Use a floating-point type on at least one side of the division to get a decimal result.`]
+},
+
+{
+eyebrow:"Step 5 · Control flow",
+title:"if/else and switch",
+body:`
+<p>C++ control flow is the direct ancestor of Java's syntax — if you've worked through this course's Java section, this will look almost identical. <code>switch</code> requires <code>break</code> to avoid falling through to the next case, exactly as in Java's traditional switch form.</p>
+`,
+codeBlocks:[{
+label:"C++",
+lang:"cpp",
+code:`int score = 82;
+std::string grade;
+
+if (score >= 90) {
+    grade = "A";
+} else if (score >= 80) {
+    grade = "B";
+} else {
+    grade = "C";
+}
+
+switch (score / 10) {
+    case 10:
+    case 9:
+        std::cout << "A";
+        break;
+    case 8:
+        std::cout << "B";
+        break;
+    default:
+        std::cout << "C or lower";
+}`
+}]
+},
+
+{
+eyebrow:"Step 6 · Loops",
+title:"for, while, do-while, and the range-based for",
+body:`
+<p>Classic C-style <code>for</code> loops use the same three-part header as Java. C++11 introduced the <strong>range-based for</strong> loop, a simpler form for iterating directly over a container's elements without manually tracking an index — very similar to Kotlin's <code>for (item in collection)</code> or Java's for-each.</p>
+`,
+codeBlocks:[{
+label:"C++",
+lang:"cpp",
+code:`for (int i = 1; i <= 5; i++) {
+    std::cout << "Rep " << i << std::endl;
+}
+
+int attempts = 0;
+while (attempts < 3) {
+    attempts++;
+}
+
+int n = 10;
+do {
+    n--;
+} while (n > 5);
+
+std::vector<int> scores = {4, 8, 15, 16, 23, 42};
+for (int s : scores) {           // range-based for
+    std::cout << s << " ";
+}
+
+for (int i = 1; i <= 10; i++) {
+    if (i == 3) continue;
+    if (i == 7) break;
+    std::cout << i;
+}`
+}]
+},
+
+{
+eyebrow:"Step 7 · Functions",
+title:"Declarations, overloading, defaults, and recursion",
+body:`
+<p>C++ functions declare a return type like Java, but additionally support <strong>default argument values</strong> (like Kotlin) and <strong>overloading</strong> (like Java) — you can mix both. For larger programs, C++ traditionally separates a function's <strong>declaration</strong> (its signature, in a header file) from its <strong>definition</strong> (the actual implementation, in a source file), though small examples can combine both in one place.</p>
+`,
+codeBlocks:[{
+label:"C++",
+lang:"cpp",
+code:`#include <iostream>
+#include <string>
+
+std::string greet(const std::string& name, bool formal = false) {
+    if (formal) {
+        return "Good day, " + name + ".";
+    }
+    return "Hey " + name + "!";
+}
+
+// Overload: same name, different parameter types
+std::string greet(int id) {
+    return "Hello, user #" + std::to_string(id);
+}
+
+int factorial(int n) {
+    if (n <= 1) return 1;
+    return n * factorial(n - 1);    // recursion
+}
+
+int main() {
+    std::cout << greet("Sam") << std::endl;
+    std::cout << greet("Dr. Lee", true) << std::endl;
+    std::cout << greet(42) << std::endl;
+    std::cout << factorial(5) << std::endl;   // 120
+    return 0;
+}`
+}],
+callouts:[`<strong>The <code>&amp;</code> in <code>const std::string&amp; name</code></strong> passes a reference to the original string instead of making a full copy just to read it — a performance habit specific to C++ that you'll see constantly once functions start dealing with larger objects.`]
+},
+
+{
+eyebrow:"Step 8 · Arrays & strings",
+title:"C-style arrays, std::array, and std::string",
+body:`
+<p>A raw C-style array has a fixed size known at compile time and offers no bounds checking — reading past its end is undefined behavior rather than a clean crash, which is a common source of bugs. Modern C++ provides safer alternatives: <code>std::array</code> for a fixed-size array with bounds-checked access, and <code>std::vector</code> (covered in Step 13) for a resizable one.</p>
+`,
+codeBlocks:[{
+label:"C++",
+lang:"cpp",
+code:`int rawScores[5] = {4, 8, 15, 16, 23};
+std::cout << rawScores[0];           // 4 — no safety net if you go out of bounds
+
+#include <array>
+std::array<int, 5> scores = {4, 8, 15, 16, 23};
+std::cout << scores.at(0);           // .at() throws if the index is invalid
+std::cout << scores.size();          // 5
+
+std::string greeting = "Hello";
+greeting += ", world";               // strings concatenate with +=
+std::cout << greeting.length();      // 13
+std::cout << greeting.substr(0, 5);  // "Hello"`
+}],
+callouts:[`<strong>Prefer std::array or std::vector over raw arrays</strong> in new C++ code. The safety and convenience they add (size tracking, bounds-checked access, standard library compatibility) costs essentially nothing in performance for the vast majority of use cases.`]
+},
+
+{
+eyebrow:"Step 9 · Pointers & references",
+title:"The concepts unique to C++",
+body:`
+<p>Kotlin and Java manage memory for you automatically and hide the concept of a memory address entirely. C++ exposes it directly through <strong>pointers</strong> — variables that store the address of another variable rather than a value itself — which is the main source of both C++'s low-level power and a large share of its classic bugs (forgetting to check for a null pointer, using a pointer after its target was destroyed, and so on).</p>
+<p>A <strong>reference</strong> is a related but safer concept: an alternate name for an existing variable, which (unlike a pointer) can't be null and can't be reassigned to refer to something else after creation.</p>
+`,
+codeBlocks:[{
+label:"C++ — pointers",
+lang:"cpp",
+code:`int score = 42;
+int* scorePtr = &score;    // & here means "address of" — scorePtr holds score's address
+
+std::cout << *scorePtr;    // * here means "dereference" — prints 42, the value at that address
+
+*scorePtr = 100;            // modifies score itself, through the pointer
+std::cout << score;         // prints 100
+
+int* nullPtr = nullptr;     // a pointer that intentionally points to nothing
+if (nullPtr != nullptr) {
+    std::cout << *nullPtr;  // never reached — checking first avoids a crash
+}`
+},{
+label:"C++ — references",
+lang:"cpp",
+code:`int original = 5;
+int& ref = original;   // ref is now another name for original — no separate copy
+
+ref = 10;
+std::cout << original; // 10 — changing ref changed original directly
+
+void increment(int& value) {   // pass by reference: modifies the caller's variable
+    value++;
+}
+
+int x = 1;
+increment(x);
+std::cout << x;   // 2`
+}],
+callouts:[`<strong>& has two unrelated meanings</strong> depending on context: in a declaration like <code>int&amp; ref</code>, it means "this is a reference." In an expression like <code>&amp;score</code>, it means "give me the address of score." This dual meaning is one of the more common sources of confusion for newcomers to C++.`]
+},
+
+{
+eyebrow:"Step 10 · Memory management",
+title:"new, delete, and smart pointers",
+body:`
+<p>Memory you allocate yourself with <strong>new</strong> lives on the heap and persists until you explicitly free it with <strong>delete</strong> — unlike Kotlin and Java, nothing cleans it up automatically. Forgetting to call <code>delete</code> causes a <strong>memory leak</strong>; calling it twice, or using a pointer afterward, causes undefined behavior and crashes.</p>
+<p>Modern C++ strongly favors <strong>smart pointers</strong> from <code>&lt;memory&gt;</code> instead of manual <code>new</code>/<code>delete</code> — they wrap a raw pointer and automatically call <code>delete</code> for you at the right time, eliminating both kinds of bug above in the vast majority of cases.</p>
+`,
+codeBlocks:[{
+label:"C++ — manual memory management",
+lang:"cpp",
+code:`int* score = new int(42);    // allocated on the heap
+std::cout << *score;
+delete score;                  // must be freed manually, exactly once
+// using *score after this point is undefined behavior`
+},{
+label:"C++ — smart pointers (preferred)",
+lang:"cpp",
+code:`#include <memory>
+
+std::unique_ptr<int> safeScore = std::make_unique<int>(42);
+std::cout << *safeScore;
+// freed automatically when safeScore goes out of scope — no delete needed
+
+std::shared_ptr<int> shared1 = std::make_shared<int>(7);
+std::shared_ptr<int> shared2 = shared1;   // both now share ownership of the same value
+// freed automatically once the LAST shared_ptr referencing it goes out of scope`
+}],
+callouts:[`<strong>unique_ptr vs shared_ptr:</strong> use <code>unique_ptr</code> when exactly one owner is responsible for an object's lifetime — the common case. Use <code>shared_ptr</code> only when multiple parts of your code genuinely need to share ownership of the same object, since it carries extra bookkeeping overhead.`]
+},
+
+{
+eyebrow:"Step 11 · Classes & objects",
+title:"Constructors, destructors, and access control",
+body:`
+<p>C++ classes look structurally similar to Java's, but separate <strong>public</strong> and <strong>private</strong> sections explicitly with access-level labels rather than per-member keywords. C++ classes also have a <strong>destructor</strong> — a special method that runs automatically when an object is destroyed, the natural place to release any resources it owns.</p>
+`,
+codeBlocks:[{
+label:"C++",
+lang:"cpp",
+code:`class Dog {
+public:
+    Dog(std::string name, int age) : name(name), age(age) {
+        std::cout << name << " created" << std::endl;
+    }
+
+    ~Dog() {
+        std::cout << name << " destroyed" << std::endl;
+    }
+
+    std::string bark() {
+        return name + " says woof!";
+    }
+
+    void haveBirthday() {
+        age++;
+    }
+
+private:
+    std::string name;
+    int age;
+};
+
+int main() {
+    Dog rex("Rex", 3);
+    std::cout << rex.bark() << std::endl;
+    rex.haveBirthday();
+    return 0;
+}   // rex's destructor runs automatically here, at the end of scope`
+}],
+callouts:[`<strong>The <code>: name(name), age(age)</code> syntax</strong> after the constructor's parameter list is a <strong>member initializer list</strong> — the idiomatic C++ way to initialize fields directly, generally preferred over assigning them inside the constructor body.`]
+},
+
+{
+eyebrow:"Step 12 · Inheritance & polymorphism",
+title:"Base classes, virtual functions, and override",
+body:`
+<p>A class inherits from another using a colon, similar to Kotlin. For a base class method to be properly overridable with runtime polymorphism — meaning the correct version runs even when you're holding a pointer or reference of the base type — the base method must be marked <strong>virtual</strong>. Without it, C++ will silently call the base version instead of the derived one, a subtle and common bug for newcomers.</p>
+`,
+codeBlocks:[{
+label:"C++",
+lang:"cpp",
+code:`class Animal {
+public:
+    Animal(std::string name) : name(name) {}
+
+    virtual std::string speak() {       // virtual enables polymorphism
+        return name + " makes a sound.";
+    }
+
+protected:
+    std::string name;
+};
+
+class Dog : public Animal {
+public:
+    Dog(std::string name) : Animal(name) {}
+
+    std::string speak() override {       // override catches signature mistakes
+        return name + " barks.";
+    }
+};
+
+class Cat : public Animal {
+public:
+    Cat(std::string name) : Animal(name) {}
+    std::string speak() override { return name + " meows."; }
+};
+
+void describe(Animal& a) {
+    std::cout << a.speak() << std::endl;   // correctly calls Dog's or Cat's version
+}`
+}],
+callouts:[`<strong>override</strong> (C++11 onward) is optional but strongly recommended — like Java's <code>@Override</code>, it makes the compiler verify you're actually overriding a real virtual method with a matching signature, rather than accidentally declaring an unrelated new one.`]
+},
+
+{
+eyebrow:"Step 13 · Templates",
+title:"Writing code that works with any type",
+body:`
+<p>A <strong>template</strong> lets you write a function or class once and have it work with multiple types, with the compiler generating a specific version for each type actually used — conceptually similar to generics in Java or Kotlin, but resolved entirely at compile time rather than carrying any type information at runtime.</p>
+`,
+codeBlocks:[{
+label:"C++",
+lang:"cpp",
+code:`template <typename T>
+T maxOf(T a, T b) {
+    return (a > b) ? a : b;
+}
+
+int main() {
+    std::cout << maxOf(3, 7);            // works with int
+    std::cout << maxOf(3.5, 2.1);        // works with double
+    std::cout << maxOf<std::string>("a", "b");   // works with string
+    return 0;
+}`
+}],
+callouts:[`<strong>You'll mostly use templates, not write them,</strong> in everyday C++ — the standard library's containers (vector, map, and so on, covered next) are themselves templates, which is exactly why <code>std::vector&lt;int&gt;</code> and <code>std::vector&lt;std::string&gt;</code> are both valid and type-safe.`]
+},
+
+{
+eyebrow:"Step 14 · The STL",
+title:"std::vector, std::map, and the standard library",
+body:`
+<p>The <strong>Standard Template Library (STL)</strong> provides ready-made, well-tested containers and algorithms so you rarely need to implement basic data structures yourself. <code>std::vector</code> plays the same role Kotlin's MutableList or Java's ArrayList do — a resizable, contiguous array. <code>std::map</code> stores key-value pairs, similar to Kotlin's Map or Java's HashMap.</p>
+`,
+codeBlocks:[{
+label:"C++ — vector",
+lang:"cpp",
+code:`#include <vector>
+
+std::vector<int> scores = {4, 8, 15, 16, 23, 42};
+scores.push_back(108);
+scores.pop_back();
+
+for (int s : scores) {
+    std::cout << s << " ";
+}
+std::cout << "Size: " << scores.size();`
+},{
+label:"C++ — map",
+lang:"cpp",
+code:`#include <map>
+#include <string>
+
+std::map<std::string, int> ages;
+ages["Sam"] = 28;
+ages["Lee"] = 34;
+
+std::cout << ages["Sam"];   // 28
+
+for (const auto& pair : ages) {
+    std::cout << pair.first << " is " << pair.second << std::endl;
+}`
+}],
+tryit:"Try scores.empty(), scores.front(), and scores.back() — common vector helpers worth knowing alongside size() and push_back()."
+},
+
+{
+eyebrow:"Step 15 · The JNI bridge",
+title:"Connecting C++ back to Kotlin",
+body:`
+<p>Kotlin or Java code cannot call a C++ function directly — it goes through the <strong>Java Native Interface (JNI)</strong>, a calling convention that lets managed code (Kotlin/Java) and native code (C++) invoke each other. You write a C++ function with a specific naming pattern and parameter types that encode which Kotlin class and method it corresponds to, and the build system compiles it into a <code>.so</code> file the app loads at runtime.</p>
+`,
+codeBlocks:[{
+label:"C++ — native-lib.cpp",
+lang:"cpp",
+code:`#include <jni.h>
+#include <string>
+
+extern "C" JNIEXPORT jstring JNICALL
+Java_com_example_myapp_MainActivity_stringFromJNI(
+        JNIEnv* env,
+        jobject /* this */) {
+    std::string hello = "Hello from C++";
+    return env->NewStringUTF(hello.c_str());
+}
+
+extern "C" JNIEXPORT jint JNICALL
+Java_com_example_myapp_MainActivity_addNumbers(
+        JNIEnv* env,
+        jobject /* this */,
+        jint a,
+        jint b) {
+    return a + b;
+}`
+},{
+label:"Kotlin — calling it from MainActivity",
+lang:"kotlin",
+code:`class MainActivity : AppCompatActivity() {
+
+    companion object {
+        init {
+            System.loadLibrary("native-lib")   // loads the compiled .so file
+        }
+    }
+
+    external fun stringFromJNI(): String
+    external fun addNumbers(a: Int, b: Int): Int
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        println(stringFromJNI())          // "Hello from C++"
+        println(addNumbers(2, 3))         // 5
+    }
+}`
+}],
+callouts:[`<strong>Reading the function name:</strong> <code>Java_com_example_myapp_MainActivity_stringFromJNI</code> isn't arbitrary — it encodes the full package, class, and method name it's bound to. Getting this name wrong is the single most common reason a JNI call fails to link at runtime.`]
+},
+
+{
+eyebrow:"Step 16 · Where this goes next",
+title:"Setting it all up for real",
+body:`
+<p>To actually run everything in this course, create a new project in Android Studio using the <strong>Native C++</strong> template. It generates a working <code>CMakeLists.txt</code> (Step 2) and a starter <code>native-lib.cpp</code> already wired through JNI (Step 15) to a Kotlin MainActivity — the complete pipeline this course covered, already connected and ready to extend.</p>
+`,
+callouts:[`<strong>Next step:</strong> open the generated native-lib.cpp, change the returned string, and run the app on an emulator or device — seeing your own edit appear on screen is the fastest way to confirm every piece (CMake, JNI, Kotlin) is correctly wired together.`]
+},
+
+];
+
+let current = 0;
+const nav = document.getElementById('stepNav');
+const content = document.getElementById('content');
+const progressFill = document.getElementById('progressFill');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const stepLabel = document.getElementById('stepLabel');
+
+function shortTitle(t){ return t.split(' ').slice(0,3).join(' '); }
+
+function renderNav(){
+  nav.innerHTML = steps.map((s,i)=>
+    `<button class="step-pill ${i===current?'active':''} ${i<current?'done':''}" data-i="${i}">${i+1}. ${shortTitle(s.title)}</button>`
+  ).join('');
+  nav.querySelectorAll('.step-pill').forEach(btn=>{
+    btn.addEventListener('click', ()=>{ current = parseInt(btn.dataset.i); render(); });
+  });
+}
+
+function render(){
+  const s = steps[current];
+  let html = `<p class="step-eyebrow">${s.eyebrow}</p><h2 class="step-title">${s.title}</h2><div class="step-body">${s.body}</div>`;
+  if (s.codeBlocks) {
+    s.codeBlocks.forEach(cb=>{
+      html += `<div class="codeblock"><div class="label">${cb.label}</div><pre><code class="language-${cb.lang}">${esc(cb.code)}</code></pre></div>`;
+    });
+  }
+  if (s.callouts) {
+    s.callouts.forEach(c=>{ html += `<div class="callout">${c}</div>`; });
+  }
+  if (s.tryit) {
+    html += `<div class="tryit"><strong>Try it yourself</strong>${s.tryit}</div>`;
+  }
+  content.innerHTML = html;
+  if (window.hljs) { content.querySelectorAll('pre code').forEach(b=>hljs.highlightElement(b)); }
+  progressFill.style.width = `${((current+1)/steps.length)*100}%`;
+  prevBtn.disabled = current===0;
+  nextBtn.textContent = current===steps.length-1 ? "Done ✓" : "Next →";
+  stepLabel.textContent = `${current+1} / ${steps.length}`;
+  renderNav();
+  content.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+prevBtn.addEventListener('click', ()=>{ if(current>0){ current--; render(); } });
+nextBtn.addEventListener('click', ()=>{ if(current<steps.length-1){ current++; render(); } });
+
+render();
+</script>
+</body>
+</html>
